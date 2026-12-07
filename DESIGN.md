@@ -1,0 +1,160 @@
+# Design: Ed Edirisooriya, REALTOR®
+
+The working design reference for this website. It condenses the design guidelines PDF, which is kept outside this repository.
+
+## Idea
+
+**One word. One roofline. One clear action.**
+
+Each main page opens with a single giant word standing behind a real building, or behind Ed. A short line above completes the sentence. Below the hero, pages go quiet: white space, large type, plain words.
+
+| Page | Line | Word | Word color |
+|---|---|---|---|
+| Home | Real estate just got | Realtor**ed** | White to pale blue, "ed" in flat poppy |
+| Buy | Let's find your way | Home. | Ink to blue, because the sky is pale |
+| Sell | Prepared, priced and | Sold. | White to pale blue |
+| About | Hello, I'm | Ed. | Ink on poppy, Ed stands in front |
+
+## Color
+
+| Token | Hex | Use |
+|---|---|---|
+| `ink` | `#0B1B33` | Text, panels, footer, secondary buttons |
+| `navy` | `#1A3658` | Large blocks |
+| `mist` | `#EAF0F6` | Quiet sections and cards |
+| `white` | `#FFFFFF` | Most of every page |
+| `poppy` | `#FFA62B` | The main action, and Ed |
+| `slate` | `#4A5B70` | Secondary text |
+| `steel` | `#7F97B3` | Chart lines |
+| `line` | `#C9D4E0` | Dividers |
+| `field` | `#8394A8` | Field and chip borders |
+| `haze` | `#B9C7D8` | Secondary text on ink or navy |
+
+- Show one poppy button in view at a time. Other buttons are ink or outlined.
+- Text on poppy is always ink. White on poppy is 2.0:1 and fails.
+- Poppy also marks the active menu item, the chosen map pin, the chosen group of lines and the background behind Ed.
+- Keller Williams red appears only in the KW mark.
+
+## Type
+
+Host Grotesk, self-hosted, weights 400 and 500 only. Sentence case everywhere.
+
+| Style | Desktop | Phone | Tracking |
+|---|---|---|---|
+| Realtored | 24.1vw | 23.4vw | -5.5% |
+| Other hero words | 34 to 49vw | 36 to 78vw | -6.5% |
+| Page title | 72 to 120 px | 46 to 60 px | -4.5% |
+| Heading | 60 / 1.04 | 40 / 1.04 | -4% |
+| Subheading | 28 / 1.18 | 24 / 1.18 | -2.5% |
+| Lead | 22 / 1.48 | 19 / 1.48 | -1% |
+| Body | 18 / 1.55 | 17 / 1.55 | 0 |
+| Label, button | 15 to 16, weight 500 | same | 0 |
+| Legal | 14 / 1.5 | same | 0 |
+
+Keep reading text to about 70 characters a line. Nothing is smaller than 13 px.
+
+## Shape
+
+- **People are ovals.** Ed always sits on poppy.
+- **Places are square.** Photos of homes have sharp corners.
+- **Actions are pills.** Small tags on photos are the one exception.
+- Form fields have an 8 px radius.
+
+## Layout
+
+| | Desktop | Phone |
+|---|---|---|
+| Columns | 12 | 1 |
+| Column gap | 24 px | 14 px |
+| Page margin | 56 px | 20 px |
+| Between sections | 136 px | 84 px |
+| Heading to content | 44 to 56 px | 32 to 44 px |
+| Touch target | 44 px or more | 46 px or more |
+
+The phone layout runs up to 800 px. Between 801 and 1199 px, the desktop grid scales down; that range was never drawn in the PDF.
+
+## Logo
+
+- ED letters only: no oval, ring, box or shadow.
+- `ed-logo-light.png` (cream) goes on dark backgrounds. `ed-logo-dark.png` (navy) goes on white, mist, pale skies and poppy.
+- The header shows the letters alone. The footer pairs them with Ed's name and "REALTOR®, DRE 02187575".
+- Smallest width is 38 px. Leave half its width clear on every side.
+
+## The roofline hero
+
+Four layers, back to front:
+
+1. **Sky.** A photo with clear sky, its top fading into a matching flat color.
+2. **Word.** Shaded toward the sky color where it meets the roof.
+3. **Roof.** The same photo, clipped along the roofline with CSS `clip-path`. It covers up to a third of any letter. "ed" stays fully clear.
+4. **Controls.** The line, menu, search bar and one white proof card. None may touch the word.
+
+The word is decoration. Screen readers get the full sentence from one `h1`. Photos need a clean roofline with no trees across it.
+
+## Components
+
+- **Buttons:** 52 px high (44 small). Poppy for the main action, ink for secondary, outline for tertiary.
+- **Chips:** 46 px high. Selected is ink with white text.
+- **Listing card:** 4:3 photo, then price, facts, name and city. The whole card is one link. On hover the photo scales to 103%.
+- **The 90 lines:** ninety bars for ninety tasks, grouped by stage. The chosen group grows and turns poppy. Arrow keys move between groups.
+- **Fields:** 56 px high, label always above. Errors say how to fix the problem.
+- **Menu:** fixed on every page. Clear over a hero, then white with navy letters once the page scrolls. On Listings, the title and filters stay fixed with it on desktop, and the title shrinks to make room.
+- **Hero search bar:** frosted glass. An ink tint of at least 54% over a 22 px blur, with a thin white edge. It is the only glass on the site.
+- **Proof card:** "90 ways Ed's team works for every buyer and seller", with the team's faces.
+
+## Motion
+
+Motion explains the idea, then gets out of the way. It is built with GSAP.
+
+| Moment | Behavior |
+|---|---|
+| Hero, on load | The word rises 60 px from behind the roof in 900 ms, easing out. Line and controls follow. |
+| Hero, on scroll | The word moves at 85% of scroll speed, the roof at 100%. This is the only parallax. |
+| Page change | An ink panel cut to the roofline rises, then clears upward. |
+| Headings | Lines rise into place once as they enter view. |
+| Photos of places | Uncovered from the bottom edge up, once. |
+| People | The oval scales up slightly, once. |
+| The 90 lines | Grow from the baseline on entry. A chosen group grows in 400 ms. |
+| Calculator | Figures and bars move to the new value. |
+| Buttons and links | 150 ms |
+
+With "reduce motion" on, everything appears in place and pages change at once. Content must never depend on an animation to become visible.
+
+## Voice
+
+Ed sounds like a person who will tell you the truth about a house. Short sentences, plain numbers, no pressure.
+
+| Write | Instead of |
+|---|---|
+| Get my value | Submit |
+| You get a short list, not a feed. | We leverage cutting-edge search tools. |
+| Enter a 10-digit phone number. | Invalid input |
+
+Never invent figures, reviews or sales. Testimonials use exact words and real names, with written permission.
+
+## Required wording
+
+- **Every page:** Ed's name, REALTOR®, DRE 02187575, KW Realty East Bay, office address, "Each office is independently owned and operated", Equal Housing Opportunity, and privacy, terms and accessibility links.
+- **Forms:** the consent wording, with an unticked box.
+- **Lenders and vendors:** "Listed for convenience, not as an endorsement."
+- **Calculator:** "An estimate, not a loan offer", with assumptions shown.
+- **Listings:** MLS source, broker credit and update time, once the feed is connected.
+
+## Access and speed
+
+- WCAG 2.2 AA. Text contrast is at least 4.5:1.
+- Focus is a 3 px ink ring with a 3 px gap, or white on dark areas.
+- The map always has a matching list.
+- Largest content visible within 2.5 seconds on a mid-range phone. Hero photo under 300 KB as AVIF or WebP.
+- Old addresses redirect to their new pages.
+
+## Still needed from Ed
+
+1. The right phone number. The design uses 925-818-0848.
+2. The web address: realtored.net or edrealty.ca.
+3. The towns he covers.
+4. The MLS feed and its display rules. Current homes, prices and maps are samples.
+5. Vector logo files, and the approved KW East Bay mark.
+6. Written permission from each client quoted or pictured.
+7. Approval to use "Realtored", given the REALTOR® trademark rules.
+8. Approval of all new wording, including "Ed's take".

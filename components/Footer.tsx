@@ -1,0 +1,33 @@
+import Image from "next/image";
+import { Link } from "./Transition";
+import { SITE } from "@/lib/data";
+
+const COLS: [string, [string, string][]][] = [
+  ["Homes", [["All listings", "/listings"], ["Just listed", "/listings?show=just-listed"], ["Price drops", "/listings?show=price-drops"], ["Commercial", "/listings?show=commercial"]]],
+  ["Services", [["Buy", "/buy"], ["Sell", "/sell"], ["Home value", "/sell#value"], ["Resources", "/resources"]]],
+  ["Contact", [[SITE.phone, `tel:${SITE.phone}`], ["Email Ed", `mailto:${SITE.email}`], ["About", "/about"], ["Stories", "/stories"]]],
+];
+
+export default function Footer({ cta = true, flush = false }: { cta?: boolean; flush?: boolean }) {
+  return (
+    <footer className={`on-dark bg-ink px-page pb-10 text-white ${cta ? "pt-[72px] md:pt-[104px]" : "pt-[72px]"} ${flush ? "" : cta ? "mt-sec" : "mt-[72px]"}`}>
+      {cta && <div className="grid-page mb-24 items-end gap-y-8">
+        <h2 data-lines className="text-[60px] leading-[.95] tracking-[-.05em] md:col-span-8 md:text-[clamp(64px,7.8vw,136px)]">Got a question?<br />Ask Ed.</h2>
+        <div data-rise className="md:col-span-4"><p className="t-lead mb-6">A first conversation is confidential, whether you are ready to move or only thinking about it.</p><Link href="/contact" className="btn">Book a consultation</Link></div>
+      </div>}
+      <div className="grid-page t-sm gap-y-9 border-t border-white/20 pt-10">
+        <div className="flex gap-5 md:col-span-12 lg:col-span-4">
+          <Image src="/images/ed-logo-light.png" alt="" width={72} height={79} className="h-[79px] w-[72px]" />
+          <div><p className="text-[20px] leading-[1.3] font-medium">{SITE.name}</p><p className="text-haze">{SITE.license}<br />{SITE.office}<br />{SITE.street}<br />{SITE.city}</p></div>
+        </div>
+        {COLS.map(([t, ls]) => <div key={t} className="md:col-span-3 lg:col-span-2"><p className="mb-2 text-[20px] font-medium">{t}</p><ul className="text-haze">{ls.map(([n, h]) => <li key={n}>{h[0] === "/" ? <Link href={h} className="inline-block py-1 hover:text-white">{n}</Link> : <a href={h} className="inline-block py-1 hover:text-white">{n}</a>}</li>)}</ul></div>)}
+        <div className="md:col-span-3 lg:col-span-2"><Image src="/images/kw.jpg" alt="Keller Williams" width={104} height={66} /></div>
+      </div>
+      <p className="mt-12 text-[14px] leading-normal text-haze">KW Realty East Bay. Each office is independently owned and operated. Equal Housing Opportunity.{" "}
+        {/* The existing legal pages. Move their text here before the old site is switched off. */}
+        <a className="underline hover:text-white" href="https://www.realtored.net/privacy-policy">Privacy policy</a>.{" "}
+        <a className="underline hover:text-white" href="https://www.realtored.net/terms-of-service">Terms of service</a>.{" "}
+        <Link className="underline hover:text-white" href="/accessibility">Accessibility</Link>.</p>
+    </footer>
+  );
+}

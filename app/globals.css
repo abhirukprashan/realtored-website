@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Design tokens. See DESIGN.md */
+@theme {
+  --font-sans: var(--font-host), Arial, sans-serif;
+  --color-ink: #0b1b33;
+  --color-navy: #1a3658;
+  --color-mist: #eaf0f6;
+  --color-poppy: #ffa62b;
+  --color-slate: #4a5b70;
+  --color-steel: #7f97b3;
+  --color-line: #c9d4e0;
+  --color-field: #8394a8;
+  --color-haze: #b9c7d8;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 801px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+}
+
+:root {
+  --m: 20px;
+  --gap: 14px;
+  --sec: 84px;
+}
+@media (min-width: 801px) {
+  :root {
+    --m: clamp(32px, 3.9vw, 72px);
+    --gap: 24px;
+    --sec: clamp(104px, 9.45vw, 160px);
+  }
+}
+
+@layer base {
+  html { scroll-padding-top: 76px; }
+  dialog:focus-visible { outline: none !important; }
+  body {
+    @apply bg-white font-sans text-[17px] leading-[1.55] text-ink antialiased md:text-[18px];
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  b, strong { font-weight: 500; }
+  button, select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  .on-dark .on-light :focus-visible { outline-color: var(--color-ink); }
+}
+
+@utility px-page { padding-inline: var(--m); }
+@utility pt-sec { padding-top: var(--sec); }
+@utility mt-sec { margin-top: var(--sec); }
+@utility grid-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gap);
+  @media (min-width: 801px) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+@utility t-h2 {
+  font-size: 40px; line-height: 1.04; letter-spacing: -0.04em;
+  @media (min-width: 801px) { font-size: clamp(42px, 4.17vw, 72px); }
+}
+@utility t-quote {
+  font-size: 44px; line-height: 1.02; letter-spacing: -0.045em;
+  @media (min-width: 801px) { font-size: clamp(50px, 5.3vw, 92px); }
+}
+@utility t-h3 {
+  font-size: 24px; line-height: 1.18; letter-spacing: -0.025em;
+  @media (min-width: 801px) { font-size: 28px; }
+}
+@utility t-lead {
+  font-size: 19px; line-height: 1.48; letter-spacing: -0.01em;
+  @media (min-width: 801px) { font-size: clamp(19px, 1.53vw, 24px); }
+}
+@utility t-sm { font-size: 15px; line-height: 1.5; }
+
+@layer components {
+  .btn {
+    @apply inline-flex h-[52px] shrink-0 items-center justify-center gap-3 rounded-full bg-poppy px-[26px] text-[16px] leading-none font-medium whitespace-nowrap text-ink transition-colors duration-150 hover:bg-[#ffb950] disabled:opacity-50;
+  }
+  .btn-ink { @apply bg-ink text-white hover:bg-navy; }
+  .btn-white { @apply bg-white hover:bg-mist; }
+  .btn-outline { @apply bg-transparent text-inherit shadow-[inset_0_0_0_1.5px_currentColor] hover:bg-ink hover:text-white; }
+  .btn-small { @apply h-11 px-5; }
+  .chip {
+    @apply inline-flex h-[46px] items-center gap-2 rounded-full border-[1.5px] border-field px-5 text-[16px] transition-colors duration-150 hover:border-ink;
+  }
+  .chip[aria-pressed="true"], .chip:has(:checked) { @apply border-ink bg-ink text-white; }
+  .chip:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  .text-link { @apply inline-flex items-center gap-2.5 border-b-[1.5px] border-current pb-[3px] font-medium; }
+  .text-link svg { transition: transform 150ms; }
+  .text-link:hover svg { transform: translateX(4px); }
+  .field {
+    @apply mt-2 block h-14 w-full appearance-none rounded-lg border-[1.5px] border-field bg-white px-[18px] text-[17px] font-normal text-ink placeholder:text-[#5a6b80];
+  }
+  textarea.field { @apply h-24 resize-y py-3.5; }
+  .field[aria-invalid="true"] { border-color: #b3261e; }
+  select.field {
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230B1B33' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 20px;
+  }
+  /* Frosted glass. The ink tint keeps white text above 4.5:1 even over white walls. */
+  .glass {
+    background: linear-gradient(120deg, rgb(11 27 51 / 0.54), rgb(11 27 51 / 0.64));
+    border: 1px solid rgb(255 255 255 / 0.34);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 16px 40px rgb(11 27 51 / 0.22);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+  @media (prefers-reduced-transparency: reduce) { .glass { background: var(--color-ink); } }
+  .oval { @apply relative shrink-0 overflow-hidden rounded-full; }
+  .underline-grow { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 150ms; }
+  .underline-grow:hover { background-size: 100% 1px; }
+}
+
+/* ---------- Roofline hero ----------
+   Sky photo, word, then the same photo clipped along the roofline.
+   Sizes are in vw so the word and the roof always line up. */
+.hero { position: relative; overflow: hidden; color: #fff; background: #001747; }
+.hero-layer { position: absolute; inset: 0; pointer-events: none; }
+.hero-word {
+  position: absolute; white-space: nowrap; font-weight: 500; line-height: 1;
+  letter-spacing: -0.065em; padding-right: 0.1em; left: 1.45vw;
+  color: transparent; background-clip: text; -webkit-background-clip: text;
+}
+.hero-pre { position: absolute; left: var(--m); line-height: 1; letter-spacing: -0.04em; }
+
+/* Home */
+.hero-main { height: 780px; }
+.hero-main::after { content: ""; position: absolute; inset: auto 0 0; height: 101px; background: var(--color-ink); }
+.hero-main .hero-img { position: absolute; max-width: none; width: 270vw; height: 132.2vw; left: -8vw; bottom: 100px; }
+.hero-main .hero-sky { mask-image: linear-gradient(transparent, #000 22%); }
+.hero-main .hero-roof { clip-path: polygon(3.75% 100%, 3.75% 66%, 14.67% 53.7%, 40.9% 65.5%, 54.67% 58.15%, 66.4% 65.6%, 66.4% 73.5%, 67.9% 74.7%, 100% 84%, 100% 100%); }
+.hero-main .hero-word { font-size: 23.4vw; left: 4vw; bottom: calc(100px + 55vw); letter-spacing: -0.055em; background-image: linear-gradient(#fff 50%, #9cc2ee 84%); }
+.hero-main .hero-word span { color: transparent; background: var(--color-poppy); background-clip: text; -webkit-background-clip: text; padding-right: 0.1em; }
+.hero-main .hero-pre { bottom: calc(100px + 80vw); font-size: min(38px, 9.6vw); }
+.hero-card { display: none; }
+
+@media (min-width: 801px) {
+  /* --s drops the picture a little on short, wide screens so the line stays below the menu */
+  .hero-main { --h: clamp(48vw, 100svh, 72vw); --s: min(0px, var(--h) - 54.5vw); height: var(--h); min-height: 560px; }
+  .hero-main::after { display: none; }
+  .hero-main .hero-img { width: 111vw; height: 54.34vw; left: -2.2vw; bottom: var(--s); }
+  .hero-main .hero-word { font-size: 24.1vw; left: 2.8vw; bottom: calc(17.8vw + var(--s)); background-image: linear-gradient(#fff 50%, #9cc2ee 84%); }
+  .hero-main .hero-pre { bottom: calc(40.83vw + var(--s)); font-size: 5.83vw; }
+}
+@media (min-width: 1200px) {
+  .hero-card { display: block; position: absolute; right: var(--m); bottom: 140px; width: 296px; }
+}
+/* Too short for the card above the search bar: it moves up into the open sky */
+@media (min-width: 1200px) and (min-aspect-ratio: 19/10) and (max-height: 900px) {
+  .hero-card { bottom: auto; top: 84px; transform-origin: 100% 0; }
+}
+
+/* Buy and Sell */
+.hero-sub { height: 720px; }
+.hero-sub .hero-img { position: absolute; max-width: none; left: 0; top: var(--tm); width: 215vw; height: auto; aspect-ratio: var(--ar); }
+.hero-sub .hero-sky { mask-image: linear-gradient(transparent, #000 22%); }
+.hero-sub .hero-word { font-size: var(--wm); top: var(--ym); left: 2.4vw; }
+.hero-sub .hero-pre { top: 100px; font-size: min(40px, 10vw); }
+.hero-say { position: absolute; left: 20px; right: 20px; bottom: 24px; }
+@media (min-width: 801px) {
+  .hero-sub { --o: max(0px, 100px - 8.2vw); height: calc(clamp(56vw, 100svh, 62.5vw) + var(--o)); min-height: 560px; }
+  .hero-sub .hero-img { top: calc(var(--t) + var(--o)); width: 100vw; }
+  .hero-sub .hero-word { font-size: var(--w); top: calc(var(--y) + var(--o)); left: 1.45vw; }
+  .hero-sub .hero-pre { top: calc(8.2vw + var(--o)); font-size: 4.17vw; }
+  .hero-say { left: auto; right: var(--m); bottom: 40px; width: var(--sayw, 420px); }
+}
+
+/* About */
+.hero-about { height: 720px; background: var(--color-poppy); color: var(--color-ink); }
+.hero-about .hero-word { color: var(--color-ink); font-size: 78vw; top: 27vw; }
+.hero-about .hero-pre { top: 100px; font-size: 40px; }
+.hero-about .hero-ed { position: absolute; width: 108vw; max-width: none; height: auto; right: -20vw; bottom: -13vw; }
+@media (min-width: 801px) {
+  .hero-about { height: max(clamp(56vw, 100svh, 62.5vw), 560px); }
+  .hero-about .hero-word { font-size: 49vw; left: 1vw; top: auto; bottom: -3vw; }
+  .hero-about .hero-pre { top: max(8.2vw, 92px); font-size: 4.17vw; }
+  .hero-about .hero-ed { width: 53vw; right: 1vw; bottom: -6.2vw; }
+}
+
+/* ---------- Listings: menu, title and filters stay fixed while homes scroll ----------
+   --c runs from 0 (top of page) to 1 (scrolled). The title shrinks and the margin below
+   grows by the same amount, so nothing underneath jumps. */
+.pinned { position: sticky; top: 0; z-index: 30; background: #fff; }
+.pinned-title { font-size: 46px; line-height: 1; letter-spacing: -0.045em; padding-top: 24px; margin-bottom: 36px; }
+.listing-map { height: calc(100svh - 76px); }
+@media (min-width: 801px) { .pinned-title { font-size: clamp(52px, 5vw, 84px); } }
+@media (max-width: 1023px), (max-height: 639px) {
+  /* Small screens have no room for all of it, so only the menu stays */
+  .pinned { display: contents; }
+  .pinned > header { position: sticky; top: 0; z-index: 30; background: #fff; }
+}
+@media (min-width: 1024px) {
+  .listing-map { position: sticky; top: 96px; height: calc(100vh - 96px); }
+}
+@media (min-width: 1024px) and (min-height: 640px) {
+  .pinned { --c: 0; --f: clamp(52px, 5vw, 84px); margin-bottom: calc((var(--f) - 32px + 40px) * var(--c)); }
+  .pinned-title { white-space: nowrap; font-size: calc(var(--f) + (32px - var(--f)) * var(--c)); padding-top: calc(24px * (1 - var(--c))); margin-bottom: calc(36px - 16px * var(--c)); }
+  .listing-map { top: var(--bar, 312px); height: calc(100vh - var(--bar, 312px)); }
+}
+
+/* ---------- Motion ----------
+   Intro pieces are hidden only when scripts run and motion is welcome.
+   The 3 s animation is a safety net: content appears even if GSAP never starts. */
+html[data-motion] [data-intro] { visibility: hidden; animation: failsafe 0s 3s forwards; }
+html[data-motion-ready] [data-intro] { animation: none; }
+@keyframes failsafe { to { visibility: visible; } }
+
+.curtain {
+  position: fixed; inset: -22vh 0 0; z-index: 90; visibility: hidden; pointer-events: none;
+  background: var(--color-ink);
+  clip-path: polygon(0 16%, 14% 4%, 42% 15%, 56% 7%, 68% 14%, 68% 17%, 100% 18%, 100% 100%, 0 100%);
+}
+
+dialog { margin: auto; }
+dialog::backdrop { background: rgb(11 27 51 / 0.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (min-width: 1200px) and (max-width: 1499px) and (min-aspect-ratio: 19/10) and (max-height: 900px) {
+  .hero-card { scale: 0.8; }
+}
