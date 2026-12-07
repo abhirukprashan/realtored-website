@@ -203,6 +203,11 @@
   .listing-map { top: var(--bar, 312px); height: calc(100vh - var(--bar, 312px)); }
 }
 
+/* ---------- Videos ----------
+   Card height is what is left after the menu, heading and controls, so it all fits in one view. */
+.video-section { --card: clamp(300px, calc(100svh - 450px), 520px); }
+@media (min-width: 801px) { .video-section { --card: clamp(290px, calc(100svh - 450px), 560px); } }
+
 /* ---------- Motion ----------
    Intro pieces are hidden only when scripts run and motion is welcome.
    The 3 s animation is a safety net: content appears even if GSAP never starts. */

@@ -33,8 +33,9 @@ export default function ListingSearch({ q }: { q: Query }) {
   const ids = homes.map((l) => l.slug).join();
 
   useGSAP(() => {
-    if (first.current) { first.current = false; return; }
-    if (!calm()) gsap.from("[data-home]", { y: 20, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.04, clearProps: "all" });
+    const delay = first.current ? 0.4 : 0;
+    first.current = false;
+    if (!calm()) gsap.from("[data-home]", { y: 20, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.05, delay, clearProps: "all" });
   }, { scope: list, dependencies: [ids] });
 
   const bar = useRef<HTMLDivElement>(null);

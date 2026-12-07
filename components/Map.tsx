@@ -34,6 +34,6 @@ export function StreetMap({ label, className = "h-[420px]" }: { label: string; c
       {Array.from({ length: 23 }, (_, k) => k - 9).map((i) => <path key={i} d={`M-100 ${i * 84 + 320}L${w + 100} ${i * 84 - 120}`} stroke="#fff" strokeWidth={i % 3 ? 7 : 15} />)}
       <path d={`M-20 ${h * .78}C${w * .2} ${h * .7} ${w * .3} ${h * 1.02} ${w * .46} ${h + 30}`} stroke="#B5D0EA" strokeWidth="20" />
     </svg>
-    <span className="absolute top-[48%] left-1/2 -translate-1/2 rounded-full border-2 border-white bg-poppy px-3.5 py-2.5 text-[15px] leading-none font-medium whitespace-nowrap">{label}</span>
+    <span data-pop className="absolute top-[48%] left-1/2 -translate-1/2 rounded-full border-2 border-white bg-poppy px-3.5 py-2.5 text-[15px] leading-none font-medium whitespace-nowrap">{label}</span>
   </div>;
 }

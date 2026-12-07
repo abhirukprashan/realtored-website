@@ -23,7 +23,7 @@ export default function Buy() {
     <section className="grid-page items-center gap-y-8 px-page pt-sec"><Oval src="/images/client-enitze.jpg" alt="Enitze Dominguez holding a Sold by Ed sign" className="aspect-[300/410] w-full max-w-[300px] md:col-span-4" /><div className="md:col-span-8"><Quote name="Enitze Dominguez" role="first-time buyer">He takes the time to explain every step clearly.</Quote></div></section>
     <section className="grid-page gap-y-14 px-page pt-sec">
       <div className="md:col-span-7"><h2 className="t-h3 mb-7">Estimate your payment</h2><Calculator /></div>
-      <div className="md:col-span-5 lg:col-start-9 lg:col-span-4"><h2 className="t-h3 mb-4">Lenders past clients have used</h2><ul>{LENDERS.map((x) => <li key={x} className="border-t border-line py-4">{x}</li>)}</ul><p className="t-sm border-t border-line pt-4 text-slate">Listed for convenience, not as an endorsement. Please use your own judgment when you choose a lender.</p></div>
+      <div className="md:col-span-5 lg:col-start-9 lg:col-span-4"><h2 className="t-h3 mb-4">Lenders past clients have used</h2><ul>{LENDERS.map((x) => <li data-rise key={x} className="border-t border-line py-4">{x}</li>)}</ul><p className="t-sm border-t border-line pt-4 text-slate">Listed for convenience, not as an endorsement. Please use your own judgment when you choose a lender.</p></div>
     </section>
   </main><Footer /></>;
 }

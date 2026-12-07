@@ -11,7 +11,7 @@ const moved: Record<string, string> = {
   "/aggregator": "/resources",
   "/OurTeam": "/about",
   "/Photos": "/stories",
-  "/videos": "/stories",
+  "/videos": "/stories#videos",
   "/success_stories.EdEdirisooriya": "/stories",
   "/buying_tips.menu.EdEdirisooriya": "/buy",
   "/selling_tips.menu.EdEdirisooriya": "/sell",

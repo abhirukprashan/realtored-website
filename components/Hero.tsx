@@ -9,7 +9,7 @@ export function SubHero({ img, w, h, roof, pre, word, shade, bg, light = false, 
     <div data-word-layer className="hero-layer" aria-hidden="true"><div data-word data-intro className="hero-word" style={{ backgroundImage: shade }}>{word}</div></div>
     <Image {...pic} alt="" aria-hidden className="hero-img hero-roof" style={{ clipPath: `polygon(${roof})` }} />
     <Nav light={light} over />
-    <h1 data-intro className="hero-pre">{pre}<span className="sr-only"> {word}</span></h1>
+    <h1 data-intro className="hero-pre"><span data-pre>{pre}</span><span className="sr-only"> {word}</span></h1>
     <div data-intro className="hero-say">{children}</div>
   </div>;
 }

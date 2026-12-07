@@ -100,6 +100,8 @@ The word is decoration. Screen readers get the full sentence from one `h1`. Phot
 - **Fields:** 56 px high, label always above. Errors say how to fix the problem.
 - **Menu:** fixed on every page. Clear over a hero, then white with navy letters once the page scrolls. On Listings, the title and filters stay fixed with it on desktop, and the title shrinks to make room.
 - **Hero search bar:** frosted glass. An ink tint of at least 54% over a 22 px blur, with a thin white edge. It is the only glass on the site.
+- **Video tile:** a tall cover with 20 px corners, the one photo shape that is rounded. Play button, title and length sit on an ink fade at the top. Sentence case, no emoji. YouTube loads only after a press.
+- **Video carousel:** on mist, under a centered heading and one ink button. Cards run off both edges of the screen. Their height follows the screen, so heading, cards and controls show in one view.
 - **Proof card:** "90 ways Ed's team works for every buyer and seller", with the team's faces.
 
 ## Motion
@@ -108,15 +110,21 @@ Motion explains the idea, then gets out of the way. It is built with GSAP.
 
 | Moment | Behavior |
 |---|---|
-| Hero, on load | The word rises 60 px from behind the roof in 900 ms, easing out. Line and controls follow. |
+| Hero, on load | The word rises 60 px from behind the roof in 900 ms, easing out. The house settles from 107% to full size, then the line rises word by word and the controls follow. |
 | Hero, on scroll | The word moves at 85% of scroll speed, the roof at 100%. This is the only parallax. |
+| Key statements | Words go from faint to full as the reader scrolls through them. One or two per page. |
+| Large photos | Ease from 118% to full size inside their frame while scrolling. |
+| Figures | Count up once to prices, facts and the 90. |
+| Footer | The hero roofline is drawn in poppy as the reader reaches it. |
+| Video carousel | Cards rise in once, then drift sideways at 36 px a second without end. It stops for a pointer, keyboard focus or the pause button, and can be swiped, dragged or moved with arrows. |
+| Map pin | Drops into place once. |
 | Page change | An ink panel cut to the roofline rises, then clears upward. |
 | Headings | Lines rise into place once as they enter view. |
 | Photos of places | Uncovered from the bottom edge up, once. |
 | People | The oval scales up slightly, once. |
 | The 90 lines | Grow from the baseline on entry. A chosen group grows in 400 ms. |
 | Calculator | Figures and bars move to the new value. |
-| Buttons and links | 150 ms |
+| Buttons and links | 150 ms. Buttons lean up to 5 px toward a mouse. |
 
 With "reduce motion" on, everything appears in place and pages change at once. Content must never depend on an animation to become visible.
 

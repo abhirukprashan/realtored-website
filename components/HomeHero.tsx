@@ -21,11 +21,11 @@ export default function HomeHero() {
     <div data-word-layer className="hero-layer" aria-hidden="true"><div data-word data-intro className="hero-word">Realtor<span>ed</span></div></div>
     <Image {...pic} alt="" aria-hidden className="hero-img hero-roof" />
     <Nav light over />
-    <h1 data-intro className="hero-pre">Real estate just got<span className="sr-only"> Realtored</span></h1>
+    <h1 data-intro className="hero-pre"><span data-pre>Real estate just got</span><span className="sr-only"> Realtored</span></h1>
 
     <div data-intro className="hero-card z-10"><Link href="/sell#tasks" className="group block rounded-3xl bg-white py-4 pr-[18px] pl-5 text-[16px] leading-[1.35] text-slate">
       <span className="mb-2 flex items-center">
-        <strong className="text-[48px] leading-none tracking-[-.05em] text-ink">90</strong>
+        <strong className="text-[48px] leading-none tracking-[-.05em] text-ink tabular-nums" data-count>90</strong>
         <span className="ml-4 flex">{TEAM.map((p) => <span key={p.name} className="oval -ml-[7px] h-[46px] w-[34px] border-2 border-white" style={{ background: p.bg }}><Image src={p.src} alt="" fill sizes="68px" className="object-cover" style={{ objectPosition: p.pos }} /></span>)}</span>
         <span className="ml-auto grid size-11 place-items-center rounded-full bg-ink text-white"><Icon name="arrow" className="-rotate-45 transition-transform duration-150 group-hover:rotate-0" /></span>
       </span>ways Ed’s team works for every buyer and seller.</Link></div>

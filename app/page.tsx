@@ -2,6 +2,7 @@ import Image from "next/image";
 import HomeHero from "@/components/HomeHero";
 import Footer from "@/components/Footer";
 import Ticks from "@/components/Ticks";
+import { VideoReel } from "@/components/Videos";
 import { AddressForm } from "@/components/Lead";
 import { Card, Oval, Quote, TextLink } from "@/components/Bits";
 import { Link } from "@/components/Transition";
@@ -13,7 +14,7 @@ export default function Home() {
     <section className="grid-page items-center gap-y-10 px-page pt-sec">
       <Oval src="/images/ed-cutout.png" alt="Ed Edirisooriya" bg="var(--color-poppy)" className="aspect-[400/547] w-full max-w-[min(78vw,400px)] md:col-span-4" />
       <div className="md:col-span-7 md:col-start-6">
-        <h2 data-lines className="t-h2">You get straight answers on price, financing and risk before you sign anything.</h2>
+        <h2 data-fill className="t-h2">You get straight answers on price, financing and risk before you sign anything.</h2>
         <p data-rise className="t-lead mt-8 mb-9 max-w-[640px] text-slate">Ed has worked in lending, in investing and in real estate. He negotiates for individuals and families across the Bay Area, with a small team that keeps every deadline in view.</p>
         <TextLink href="/about">Meet Ed and the team</TextLink>
       </div>
@@ -27,8 +28,10 @@ export default function Home() {
       </div>
     </section>
 
-    <section id="value" className="mt-sec grid md:grid-cols-[7fr_5fr]">
-      <div data-photo className="relative h-[360px] md:h-auto md:min-h-[640px]"><Image src="/images/dusk.jpg" alt="Modern home at dusk" fill sizes="(max-width:800px) 100vw, 58vw" className="object-cover" /></div>
+    <VideoReel />
+
+    <section id="value" className="grid md:grid-cols-[7fr_5fr]">
+      <div data-photo className="relative overflow-hidden h-[360px] md:h-auto md:min-h-[640px]"><Image data-zoom src="/images/dusk.jpg" alt="Modern home at dusk" fill sizes="(max-width:800px) 100vw, 58vw" className="object-cover" /></div>
       <div className="on-dark flex min-h-[480px] flex-col justify-between gap-12 bg-navy px-page py-16 text-white">
         <h2 data-lines className="t-h2">What is your home worth today?</h2>
         <div data-rise><p className="t-lead mb-7">Enter your address. Ed compares recent sales nearby and sends you a price range with his reasoning.</p><AddressForm /></div>
@@ -46,11 +49,11 @@ export default function Home() {
     </section>
 
     <section className="relative mt-sec h-[720px] overflow-hidden text-white">
-      <Image src="/images/diablo.jpg" alt="Mount Diablo above the valley" fill sizes="100vw" className="object-cover object-[50%_80%]" />
+      <Image data-zoom src="/images/diablo.jpg" alt="Mount Diablo above the valley" fill sizes="100vw" className="object-cover object-[50%_80%]" />
       <div className="absolute inset-0 bg-linear-to-b from-[#0B3F82f2] to-[#0B3F8200] to-66%" />
       <div className="grid-page relative gap-y-6 px-page py-[72px]">
         <h2 data-lines className="t-h2 md:col-span-6">Based in Walnut Creek, working across the East Bay</h2>
-        <p data-rise className="text-[24px] leading-[1.36] tracking-[-.025em] md:col-span-5 md:col-start-8 md:text-[30px]">Walnut Creek, Pleasant Hill, Concord, Martinez, Lafayette, Orinda, Alamo, Danville, Hercules</p>
+        <p data-fill className="text-[24px] leading-[1.36] tracking-[-.025em] md:col-span-5 md:col-start-8 md:text-[30px]">Walnut Creek, Pleasant Hill, Concord, Martinez, Lafayette, Orinda, Alamo, Danville, Hercules</p>
       </div>
     </section>
   </main><Footer flush /></>;

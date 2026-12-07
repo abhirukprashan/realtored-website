@@ -11,6 +11,8 @@ const COLS: [string, [string, string][]][] = [
 export default function Footer({ cta = true, flush = false }: { cta?: boolean; flush?: boolean }) {
   return (
     <footer className={`on-dark bg-ink px-page pb-10 text-white ${cta ? "pt-[72px] md:pt-[104px]" : "pt-[72px]"} ${flush ? "" : cta ? "mt-sec" : "mt-[72px]"}`}>
+      {/* The roofline from the hero, drawn as the reader reaches the end */}
+      {cta && <svg aria-hidden="true" viewBox="0 0 1328 120" className="mb-12 w-full fill-none stroke-poppy md:mb-16"><path data-draw pathLength={1} strokeDasharray="1" d="M0 112L180 14L560 100L760 40L930 98V116H1328" strokeWidth="2.5" vectorEffect="none" strokeLinejoin="round" /></svg>}
       {cta && <div className="grid-page mb-24 items-end gap-y-8">
         <h2 data-lines className="text-[60px] leading-[.95] tracking-[-.05em] md:col-span-8 md:text-[clamp(64px,7.8vw,136px)]">Got a question?<br />Ask Ed.</h2>
         <div data-rise className="md:col-span-4"><p className="t-lead mb-6">A first conversation is confidential, whether you are ready to move or only thinking about it.</p><Link href="/contact" className="btn">Book a consultation</Link></div>

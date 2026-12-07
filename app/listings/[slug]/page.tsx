@@ -28,9 +28,9 @@ export default async function Property({ params }: Props) {
     <Gallery name={l.name} photos={[[l.image, `Front of the ${l.name.toLowerCase()}`], ["kitchen", "Kitchen"], ["living", "Living room"], ["room", "Sitting room"]]} />
     <div className="grid-page mt-11 items-start px-page">
       <div className="md:col-span-7 lg:col-span-8">
-        <h1 data-intro className="text-[60px] leading-[.98] tracking-[-.045em] md:text-[clamp(60px,6.1vw,100px)]">{money(l.price)}</h1>
+        <h1 data-intro data-count className="tabular-nums text-[60px] leading-[.98] tracking-[-.045em] md:text-[clamp(60px,6.1vw,100px)]">{money(l.price)}</h1>
         <p data-intro className="t-lead mt-3">{l.name}, {l.city}, CA {l.zip}</p>
-        <dl className="my-10 grid grid-cols-2 gap-[18px] border-y border-line py-6 lg:grid-cols-4">{[[l.beds, "bedrooms"], [l.baths, "bathrooms"], [l.sqft.toLocaleString("en-US"), "square feet"], [l.lot, "acre lot"]].map(([n, t]) => <div key={t} className="flex flex-col-reverse"><dt className="text-slate">{t}</dt><dd className="text-[40px] leading-[1.1] tracking-[-.04em]">{n}</dd></div>)}</dl>
+        <dl className="my-10 grid grid-cols-2 gap-[18px] border-y border-line py-6 lg:grid-cols-4">{[[l.beds, "bedrooms"], [l.baths, "bathrooms"], [l.sqft.toLocaleString("en-US"), "square feet"], [l.lot, "acre lot"]].map(([n, t]) => <div key={t} className="flex flex-col-reverse"><dt className="text-slate">{t}</dt><dd data-count className="text-[40px] leading-[1.1] tracking-[-.04em]">{n}</dd></div>)}</dl>
         <h2 className="t-h3">Ed’s take</h2><p className="t-lead mt-3.5 mb-[72px] max-w-[760px] text-slate">{l.take}</p>
         <h2 className="t-h3 mb-6">What it would cost each month</h2><Calculator price={l.price} />
       </div>

@@ -8,7 +8,7 @@ Next.js, Tailwind CSS and GSAP. Design rules are in `DESIGN.md`.
 
 - `app/` pages, `components/` shared pieces, `lib/data.ts` all wording lists, contact details and sample homes.
 - `app/globals.css` color tokens, type styles and the roofline hero.
-- `components/PageMotion.tsx` scroll and load animation. Add `data-lines`, `data-rise`, `data-photo` or `data-person` to an element to animate it.
+- `components/PageMotion.tsx` scroll and load animation. Add `data-lines`, `data-rise`, `data-photo`, `data-person`, `data-fill`, `data-zoom`, `data-count`, `data-draw` or `data-pop` to an element to animate it.
 - `components/Transition.tsx` page transition. Use its `Link` for links between pages.
 
 ## Before launch
