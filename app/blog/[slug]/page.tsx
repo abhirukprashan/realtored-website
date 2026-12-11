@@ -3,20 +3,20 @@ import { notFound } from "next/navigation";
 import { TextLink } from "@/components/Bits";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
-import { POSTS, postDate } from "@/lib/posts";
+import { getPosts } from "@/lib/content";
+import { postDate } from "@/lib/posts";
 
 type Props = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
-export const generateStaticParams = () => POSTS.map(({ slug }) => ({ slug }));
+export const generateStaticParams = async () => (await getPosts()).map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = POSTS.find((x) => x.slug === slug);
+  const p = (await getPosts()).find((x) => x.slug === slug);
   return p ? { title: p.title, description: p.intro } : {};
 }
 
 export default async function Article({ params }: Props) {
   const { slug } = await params;
-  const p = POSTS.find((x) => x.slug === slug);
+  const p = (await getPosts()).find((x) => x.slug === slug);
   if (!p) notFound();
   return <><Nav /><main id="main"><article className="px-page pt-10">
     <p data-intro className="text-slate">{postDate(p.date)}</p>

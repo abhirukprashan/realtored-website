@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },
+  // The dashboard cannot be shown inside another site
+  headers: async () => [{ source: "/admin/:path*", headers: [{ key: "X-Frame-Options", value: "DENY" }] }],
   redirects: async () =>
     Object.entries(moved).map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
 };

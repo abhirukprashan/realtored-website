@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Icon from "./Icon";
 import { LeadForm } from "./Lead";
-import { GUIDES, VENDORS } from "@/lib/data";
+import { GUIDES, type Vendor } from "@/lib/data";
 import { calm, gsap, useGSAP } from "@/lib/gsap";
 
 export function Guides() {
@@ -13,7 +13,7 @@ export function Guides() {
   </section>;
 }
 
-export function Pros() {
+export function Pros({ vendors }: { vendors: Vendor[] }) {
   const [k, setK] = useState("All");
   const root = useRef<HTMLUListElement>(null);
   const first = useRef(true);
@@ -22,8 +22,8 @@ export function Pros() {
     if (!calm()) gsap.from("li", { y: 16, opacity: 0, duration: 0.35, ease: "power2.out", stagger: 0.03, clearProps: "all" });
   }, { scope: root, dependencies: [k] });
   return <section id="pros" className="px-page pt-sec">
-    <div className="grid-page mb-9 items-end gap-y-5"><h2 data-lines className="t-h2 md:col-span-7">Vendors past clients have used</h2><div role="group" aria-label="Show" className="flex flex-wrap gap-2.5 md:col-span-5">{["All", ...new Set(VENDORS.map((v) => v[0]))].map((x) => <button key={x} type="button" aria-pressed={k === x} onClick={() => setK(x)} className="chip">{x}</button>)}</div></div>
-    <ul ref={root}>{VENDORS.filter((v) => k === "All" || v[0] === k).map(([, kind, name, tel]) => <li key={name} className="border-t border-line"><a href={`tel:${tel.replace(/\D/g, "")}`} className="group grid-page items-center py-[18px]"><span className="text-slate md:col-span-3">{kind}</span><span className="text-[24px] leading-[1.18] tracking-[-.025em] md:col-span-6">{name}</span><span className="flex justify-between md:col-span-3">{tel}<Icon name="arrow" className="transition-transform duration-150 group-hover:translate-x-1" /></span></a></li>)}</ul>
+    <div className="grid-page mb-9 items-end gap-y-5"><h2 data-lines className="t-h2 md:col-span-7">Vendors past clients have used</h2><div role="group" aria-label="Show" className="flex flex-wrap gap-2.5 md:col-span-5">{["All", ...new Set(vendors.map((v) => v.group))].map((x) => <button key={x} type="button" aria-pressed={k === x} onClick={() => setK(x)} className="chip">{x}</button>)}</div></div>
+    <ul ref={root}>{vendors.filter((v) => k === "All" || v.group === k).map(({ service, name, phone }) => <li key={name} className="border-t border-line"><a href={`tel:${phone.replace(/\D/g, "")}`} className="group grid-page items-center py-[18px]"><span className="text-slate md:col-span-3">{service}</span><span className="text-[24px] leading-[1.18] tracking-[-.025em] md:col-span-6">{name}</span><span className="flex justify-between md:col-span-3">{phone}<Icon name="arrow" className="transition-transform duration-150 group-hover:translate-x-1" /></span></a></li>)}</ul>
     <p className="t-sm border-t border-line pt-[18px] text-slate">Listed for convenience, not as an endorsement. Please use your own judgment when you choose a provider.</p>
   </section>;
 }

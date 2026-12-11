@@ -108,6 +108,7 @@ The word is decoration. Screen readers get the full sentence from one `h1`. Phot
 - **Video carousel:** on mist, under a centered heading and one ink button. Cards run off both edges of the screen. Their height follows the screen, so heading, cards and controls show in one view.
 - **Proof card:** the team's faces, then "90 ways we help our clients" as a plain line. No oversized number.
 - **Listing on a phone:** "See it with Ed" sits under the price and jumps to the booking panel.
+- **Dashboard (/admin, "Staff login" at the bottom of the footer):** Same fields, pills and type as the site. Photo header behind ribbed glass with the greeting and tabs, then white cards with rounded corners (the only place cards are rounded). Charts use royal, gold only for Sold and Featured. Every number comes from the database. No scroll animation. Errors sit under their field and say how to fix it. Deleting asks first.
 - **Listings bar:** On phones and tablets the categories scroll sideways in one row. categories sit above the search fields. Featured comes first, in gold, then All, Residential, Commercial and Empty lots.
 - **Homes to see this week:** four homes. Ed's own picks come first; the rest are shuffled weekly from one ZIP and price limit, then filled from the nearest towns. Set in `HOME_PICK`.
 - **Lender:** photo in an oval, name, NMLS number, phone and email.

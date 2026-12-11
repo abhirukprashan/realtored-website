@@ -1,7 +1,8 @@
-export type Video = { id: string; title: string; kind: "Homes" | "Clients" | "Advice" | "Community"; sec: number; wide?: boolean };
+export type Video = { id: string; title: string; kind: "Homes" | "Clients" | "Advice" | "Community"; sec: number; wide?: boolean; cover: string };
 
 // Every video on the current site's Videos page, all from Ed's YouTube channel. Covers are in public/videos.
-export const VIDEOS: Video[] = [
+// These fill an empty database; after that, edit videos at /admin.
+const ALL: Omit<Video, "cover">[] = [
   { id: "EWoylnqrUGk", title: "How we sold 940 Juanita Dr, El Sobrante", kind: "Homes", sec: 59, wide: true },
   { id: "h3Zpx9mBccg", title: "Inside Valeria, Fairfield", kind: "Homes", sec: 61 },
   { id: "yn77k1mO51U", title: "Michael and Kathleen on working with Ed", kind: "Clients", sec: 122 },
@@ -23,3 +24,4 @@ export const VIDEOS: Video[] = [
   { id: "aeSwZe1ZC-Y", title: "A price improvement", kind: "Homes", sec: 81 },
   { id: "-U9TLoyGGO0", title: "A low-priced detached home in the Bay Area", kind: "Homes", sec: 108 },
 ];
+export const VIDEOS: Video[] = ALL.map((v) => ({ ...v, cover: `/videos/${v.id}.jpg` }));

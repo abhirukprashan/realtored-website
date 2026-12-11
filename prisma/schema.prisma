@@ -1,0 +1,290 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../lib/generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Files ----------
+
+/// One row per file in the "uploads" bucket, stored there under the same id.
+model Photo {
+  id        String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  listings  ListingPhoto[]
+  stories   Story[]
+  lenders   Lender[]
+  videos    Video[]
+
+  @@map("photos")
+}
+
+// ---------- Listings ----------
+
+enum ListingType {
+  House
+  Commercial
+  Lot
+
+  @@map("listing_type")
+}
+
+model County {
+  name     String    @id
+  listings Listing[]
+
+  @@map("counties")
+}
+
+/// Just listed, Price drop, Sold
+model ListingTag {
+  name     String    @id
+  listings Listing[]
+
+  @@map("listing_tags")
+}
+
+model Listing {
+  id         String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug       String         @unique
+  name       String
+  price      Int
+  city       String
+  zip        String
+  countyName String         @map("county")
+  type       ListingType
+  beds       Int
+  baths      Float
+  sqft       Int
+  lot        Float
+  tagName    String?        @map("tag")
+  take       String?
+  /// Only when someone set the exact spot. Otherwise the middle of the ZIP is used.
+  lat        Float?
+  lon        Float?
+  featured   Boolean        @default(false)
+  sample     Boolean        @default(false)
+  position   Int
+  published  Boolean        @default(true)
+  updatedAt  DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  county     County         @relation(fields: [countyName], references: [name])
+  tag        ListingTag?    @relation(fields: [tagName], references: [name])
+  photos     ListingPhoto[]
+  homePick   HomePick?
+
+  @@map("listings")
+}
+
+model ListingPhoto {
+  listingId String  @map("listing_id") @db.Uuid
+  /// 0 is the main photo
+  sort      Int
+  photoId   String  @map("photo_id") @db.Uuid
+  alt       String
+  listing   Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  photo     Photo   @relation(fields: [photoId], references: [id], onDelete: Restrict)
+
+  @@id([listingId, sort])
+  @@index([photoId])
+  @@map("listing_photos")
+}
+
+// ---------- Home page ----------
+
+/// One row: how the automatic places on the home page are filled
+model HomeRule {
+  id       Int    @id @default(1)
+  zip      String
+  maxPrice Int    @map("max_price")
+
+  @@map("home_rule")
+}
+
+/// Homes chosen by hand, in order
+model HomePick {
+  slot      Int     @id
+  listingId String  @unique @map("listing_id") @db.Uuid
+  listing   Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@map("home_picks")
+}
+
+// ---------- Stories and videos ----------
+
+/// Buyer, First-time buyers, Seller and so on
+model StoryRole {
+  name    String  @id
+  stories Story[]
+
+  @@map("story_roles")
+}
+
+model Story {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  quote     String
+  name      String
+  roleName  String    @map("role")
+  photoId   String?   @map("photo_id") @db.Uuid
+  position  Int
+  published Boolean   @default(true)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  role      StoryRole @relation(fields: [roleName], references: [name])
+  photo     Photo?    @relation(fields: [photoId], references: [id], onDelete: Restrict)
+
+  @@index([photoId])
+  @@map("stories")
+}
+
+enum VideoTopic {
+  Homes
+  Clients
+  Advice
+  Community
+
+  @@map("video_topic")
+}
+
+model Video {
+  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  youtubeId String     @unique @map("youtube_id")
+  title     String
+  topic     VideoTopic
+  seconds   Int
+  wide      Boolean    @default(false)
+  coverId   String     @map("cover_id") @db.Uuid
+  position  Int
+  published Boolean    @default(true)
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+  cover     Photo      @relation(fields: [coverId], references: [id], onDelete: Restrict)
+
+  @@index([coverId])
+  @@map("videos")
+}
+
+// ---------- Lenders and vendors ----------
+
+model Lender {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String
+  role      String
+  nmls      String
+  phone     String
+  email     String
+  photoId   String?  @map("photo_id") @db.Uuid
+  position  Int
+  published Boolean  @default(true)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+  photo     Photo?   @relation(fields: [photoId], references: [id], onDelete: Restrict)
+
+  @@index([photoId])
+  @@map("lenders")
+}
+
+/// The filter buttons above the vendor list
+model VendorCategory {
+  name    String   @id
+  vendors Vendor[]
+
+  @@map("vendor_categories")
+}
+
+model Vendor {
+  id           String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String
+  phone        String
+  service      String
+  categoryName String         @map("category")
+  position     Int
+  published    Boolean        @default(true)
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  category     VendorCategory @relation(fields: [categoryName], references: [name])
+
+  @@map("vendors")
+}
+
+// ---------- Blog ----------
+
+model Article {
+  id        String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug      String           @unique
+  title     String
+  date      DateTime         @db.Date
+  intro     String
+  position  Int
+  published Boolean          @default(true)
+  updatedAt DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+  sections  ArticleSection[]
+
+  @@map("articles")
+}
+
+model ArticleSection {
+  id        String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId String         @map("article_id") @db.Uuid
+  sort      Int
+  heading   String
+  article   Article        @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  points    ArticlePoint[]
+
+  @@unique([articleId, sort])
+  @@map("article_sections")
+}
+
+model ArticlePoint {
+  sectionId String         @map("section_id") @db.Uuid
+  sort      Int
+  title     String
+  text      String
+  section   ArticleSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@id([sectionId, sort])
+  @@map("article_points")
+}
+
+// ---------- Leads and sign-in ----------
+
+model Lead {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  kind      String
+  details   String
+  name      String
+  contact   String
+  message   String
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([done, createdAt(sort: Desc)])
+  @@map("leads")
+}
+
+model Admin {
+  email    String    @id
+  name     String
+  password String
+  sessions Session[]
+
+  @@map("admins")
+}
+
+model Session {
+  token   String   @id
+  email   String
+  expires DateTime @db.Timestamptz
+  admin   Admin    @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@index([email])
+  @@map("sessions")
+}
+
+/// Counts sign-in tries and form posts, so neither can be flooded
+model Hit {
+  id  BigInt   @id @default(autoincrement())
+  key String
+  at  DateTime @default(now()) @db.Timestamptz
+
+  @@index([key, at])
+  @@map("hits")
+}

@@ -6,13 +6,16 @@ import { VideoReel } from "@/components/Videos";
 import { AddressForm } from "@/components/Lead";
 import { Card, Oval, Quote, TextLink } from "@/components/Bits";
 import { Link } from "@/components/Transition";
-import { HOME_PICK, LISTINGS, SELLER } from "@/lib/data";
+import { getHomePick, getListings, getVideos } from "@/lib/content";
+import { SELLER } from "@/lib/data";
 import { pickHomes, thisWeek } from "@/lib/pick";
 
 // Rebuilt once a day, so the homes change when a new week starts
 export const revalidate = 86400;
 
-export default function Home() {
+export default async function Home() {
+  const [listings, rule, videos] = await Promise.all([getListings(), getHomePick(), getVideos()]);
+  const homes = pickHomes(listings, rule, thisWeek());
   return <><main id="main">
     <HomeHero />
     <section className="grid-page items-center gap-y-10 px-page pt-sec">
@@ -27,12 +30,12 @@ export default function Home() {
     <section className="px-page pt-sec">
       <div className="mb-11 flex flex-wrap items-end justify-between gap-5"><h2 data-lines className="t-h2">Homes to see this week</h2><Link href="/listings" className="btn btn-outline">See all listings</Link></div>
       <div className="grid-page gap-y-10">
-        {pickHomes(LISTINGS, HOME_PICK, thisWeek()).map((l) => <div key={l.slug} className="md:col-span-6 lg:col-span-3"><Card l={l} sizes="(max-width:800px) 100vw, (max-width:1023px) 50vw, 25vw" /></div>)}
+        {homes.map((l) => <div key={l.slug} className="md:col-span-6 lg:col-span-3"><Card l={l} sizes="(max-width:800px) 100vw, (max-width:1023px) 50vw, 25vw" /></div>)}
       </div>
-      <p className="t-sm mt-8 text-slate">Sample homes, shown to preview the design. They are not for sale.</p>
+      {homes.some((l) => l.sample) && <p className="t-sm mt-8 text-slate">Sample homes, shown to preview the design. They are not for sale.</p>}
     </section>
 
-    <VideoReel />
+    <VideoReel videos={videos} />
 
     <section id="value" className="grid md:grid-cols-2 lg:grid-cols-[7fr_5fr]">
       <div data-photo className="relative overflow-hidden h-[360px] md:h-auto md:min-h-[640px]"><Image data-zoom src="/images/dusk.jpg" alt="Modern home at dusk" fill sizes="(max-width:800px) 100vw, 58vw" className="object-cover" /></div>

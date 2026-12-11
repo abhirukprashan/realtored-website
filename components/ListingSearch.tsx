@@ -5,7 +5,7 @@ import Icon from "./Icon";
 import { useLead } from "./Lead";
 import { AreaMap } from "./Map";
 import Nav from "./Nav";
-import { COUNTIES, LISTINGS } from "@/lib/data";
+import { COUNTIES, type Listing } from "@/lib/data";
 import { calm, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const TYPES = [["", "All"], ["House", "Residential"], ["Commercial", "Commercial"], ["Lot", "Empty lots"]] as const;
@@ -14,7 +14,7 @@ const PRICES = [["", "Any price"], ["1000000", "Up to $1m"], ["1500000", "Up to 
 
 export type Query = { where?: string; price?: string; type?: string; county?: string; show?: string };
 
-export default function ListingSearch({ q }: { q: Query }) {
+export default function ListingSearch({ q, listings }: { q: Query; listings: Listing[] }) {
   const blank = { where: "", price: "", beds: "", county: "", type: "", show: "", sort: "new" };
   const [f, setF] = useState({ ...blank, ...q });
   const [active, setActive] = useState("");
@@ -25,7 +25,7 @@ export default function ListingSearch({ q }: { q: Query }) {
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
 
   const words = f.where.toLowerCase().replace(/,\s*ca\b/, "").trim();
-  const homes = LISTINGS.filter((l) =>
+  const homes = listings.filter((l) =>
     (!words || `${l.name} ${l.city} ${l.zip}`.toLowerCase().includes(words)) &&
     (!f.price || l.price <= +f.price) && (!f.beds || l.beds >= +f.beds) && (!f.type || l.type === f.type) && (!f.county || l.county === f.county) &&
     (!f.show || (f.show === "just-listed" && l.tag === "Just listed") || (f.show === "price-drops" && l.tag === "Price drop") || (f.show === "featured" && l.featured)));
@@ -36,7 +36,7 @@ export default function ListingSearch({ q }: { q: Query }) {
   useGSAP(() => {
     const delay = first.current ? 0.4 : 0;
     first.current = false;
-    if (!calm()) gsap.from("[data-home]", { y: 20, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.05, delay, clearProps: "all" });
+    if (!calm()) gsap.from(gsap.utils.toArray("[data-home]", list.current), { y: 20, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.05, delay, clearProps: "all" });
   }, { scope: list, dependencies: [ids] });
 
   const bar = useRef<HTMLDivElement>(null);
@@ -83,7 +83,7 @@ export default function ListingSearch({ q }: { q: Query }) {
           {homes.map(home)}
           {!homes.length && <div className="flex flex-wrap items-center justify-between gap-6 bg-mist p-6 sm:col-span-2 md:p-8"><div><h2 className="t-h3">Nothing matches yet</h2><p className="mt-1 text-slate">Widen the search, or hear from Ed when something fits.</p></div><div className="flex flex-wrap gap-3"><button type="button" onClick={save} className="btn btn-ink">Ask Ed to look</button><button type="button" onClick={() => setF(blank)} className="btn btn-outline">Clear search</button></div></div>}
         </div>
-        <p className="t-sm mt-12 text-slate">Sample homes, shown to preview the design. They are not for sale.</p>
+        {homes.some((l) => l.sample) && <p className="t-sm mt-12 text-slate">Sample homes, shown to preview the design. They are not for sale.</p>}
       </div>
       <div className={`${map ? "" : "max-lg:hidden"} listing-map max-lg:relative`}>
         <AreaMap homes={homes} active={active} onPick={pick} />
@@ -96,7 +96,7 @@ export default function ListingSearch({ q }: { q: Query }) {
   function chip(v: string, t: string, look = "") {
     return <button key={v} type="button" aria-pressed={f.show === v} onClick={() => setF({ ...f, type: v === "featured" ? "" : f.type, show: f.show === v ? "" : v })} className={`chip ${look}`}>{t}</button>;
   }
-  function home(l: (typeof LISTINGS)[number]) {
+  function home(l: Listing) {
     return <div data-home className="scroll-mt-[256px]" id={l.slug} key={l.slug} onMouseEnter={() => setActive(l.slug)} onFocus={() => setActive(l.slug)}><Card l={l} motion={false} sizes="(max-width:640px) 100vw, (max-width:1023px) 50vw, 28vw" /></div>;
   }
 }

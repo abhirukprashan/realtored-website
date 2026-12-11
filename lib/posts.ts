@@ -1,6 +1,6 @@
 export type Post = { slug: string; title: string; date: string; intro: string; parts: { heading: string; items: [string, string][] }[] };
 
-// Newest first. Add an article here and it appears on /blog. Ed approves wording before launch.
+// These fill an empty database; after that, edit articles at /admin. Ed approves wording before launch.
 export const POSTS: Post[] = [
   {
     slug: "dos-and-donts-when-you-are-buying", title: "Dos and don’ts when you are buying a home", date: "2026-12-11",

@@ -120,6 +120,13 @@
     backdrop-filter: blur(22px) saturate(1.6);
   }
   @media (prefers-reduced-transparency: reduce) { .glass { background: var(--color-ink); } }
+  /* Dashboard: white cards, and a photo seen through ribbed glass */
+  .panel { @apply min-w-0 rounded-[20px] bg-white p-5 md:p-7; }
+  .ribbed::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgb(11 27 51 / 0.86), rgb(16 37 107 / 0.66) 60%, rgb(11 27 51 / 0.72)), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 1px, transparent 1px 9px, rgb(11 27 51 / 0.4) 14px);
+    backdrop-filter: blur(3px);
+  }
   .oval { @apply relative shrink-0 overflow-hidden rounded-full; }
   .underline-grow { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 150ms; }
   .underline-grow:hover { background-size: 100% 1px; }
@@ -221,7 +228,7 @@
 /* ---------- Motion ----------
    Intro pieces are hidden only when scripts run and motion is welcome.
    The 3 s animation is a safety net: content appears even if GSAP never starts. */
-html[data-motion] [data-intro] { visibility: hidden; animation: failsafe 0s 3s forwards; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { [data-intro] { visibility: hidden; animation: failsafe 0s 3s forwards; } }
 html[data-motion-ready] [data-intro] { animation: none; }
 @keyframes failsafe { to { visibility: visible; } }
 

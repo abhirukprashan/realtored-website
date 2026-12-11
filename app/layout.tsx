@@ -23,9 +23,8 @@ const agent = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={host.variable} suppressHydrationWarning>
+    <html lang="en" className={host.variable}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `matchMedia("(prefers-reduced-motion: reduce)").matches||(document.documentElement.dataset.motion="")` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(agent) }} />
       </head>
       <body>

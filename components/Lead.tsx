@@ -31,7 +31,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
 export function LeadForm({ kind, details = "", button = "Send to Ed", contactLabel = "Phone or email", message = false, name = true, className = "", disabled = false }: Partial<Ask> & { kind: string; message?: boolean; name?: boolean; className?: string; disabled?: boolean }) {
   const id = useId();
   const [err, setErr] = useState<{ name?: string; contact?: string; consent?: string }>({});
-  const [state, setState] = useState<"idle" | "busy" | "sent" | "preview" | "failed">("idle");
+  const [state, setState] = useState<"idle" | "busy" | "sent" | "failed">("idle");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -48,12 +48,11 @@ export function LeadForm({ kind, details = "", button = "Send to Ed", contactLab
     setState("busy");
     try {
       const r = await fetch("/api/lead", { method: "POST", body: JSON.stringify({ ...f, consent: true, kind, details }) });
-      const j = await r.json();
-      setState(!r.ok ? "failed" : j.preview ? "preview" : "sent");
+      setState(r.ok ? "sent" : "failed");
     } catch { setState("failed"); }
   }
 
-  if (state === "sent" || state === "preview") return <div role="status" className={className}><h3 className="t-h3">{state === "sent" ? "Thank you. Ed has your message." : "The form works, but nothing was sent."}</h3><p className="mt-2 text-slate">{state === "sent" ? "He will reply using the details you gave." : "This is a preview. Set LEAD_WEBHOOK_URL to deliver messages to Ed."}</p></div>;
+  if (state === "sent") return <div role="status" className={className}><h3 className="t-h3">Thank you. Ed has your message.</h3><p className="mt-2 text-slate">He will reply using the details you gave.</p></div>;
 
   const error = (k: "name" | "contact" | "consent") => err[k] ? <span id={`${id}-${k}`} className="mt-1.5 block text-[15px] font-normal text-[#b3261e]">{err[k]}</span> : null;
   const aria = (k: "name" | "contact" | "consent") => ({ "aria-invalid": !!err[k], "aria-describedby": err[k] ? `${id}-${k}` : undefined });

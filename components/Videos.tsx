@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Carousel from "./Carousel";
 import Icon from "./Icon";
 import { Link } from "./Transition";
-import { VIDEOS, type Video } from "@/lib/videos";
+import type { Video } from "@/lib/videos";
 import { calm, gsap } from "@/lib/gsap";
 
 const time = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -31,7 +31,7 @@ function usePlayer() {
 /** Rounded cover with its title on top, like a phone screen. */
 function Tile({ v, play, copy }: { v: Video; play: (v: Video) => void; copy: boolean }) {
   return <button type="button" tabIndex={copy ? -1 : undefined} onClick={() => play(v)} aria-label={`Play video: ${v.title}, ${time(v.sec)}`} className="group relative block h-(--card) w-full overflow-hidden rounded-[20px] bg-ink text-left text-white -outline-offset-4">
-    <Image src={`/videos/${v.id}.jpg`} alt="" fill sizes={v.wide ? "(max-width:800px) 82vw, 700px" : "(max-width:800px) 66vw, 350px"} draggable={false} className={`transition-transform duration-500 ease-out group-hover:scale-[1.03] ${v.wide ? "object-cover" : "object-cover"}`} />
+    <Image src={v.cover} alt="" fill sizes={v.wide ? "(max-width:800px) 82vw, 700px" : "(max-width:800px) 66vw, 350px"} draggable={false} className={`transition-transform duration-500 ease-out group-hover:scale-[1.03] ${v.wide ? "object-cover" : "object-cover"}`} />
     <span className="absolute inset-x-0 top-0 flex items-start gap-2.5 bg-linear-to-b from-ink via-ink/80 via-45% to-transparent p-3 pb-12">
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-150 group-hover:bg-royal group-hover:text-white"><svg viewBox="0 0 20 20" aria-hidden="true" className="size-4 fill-current"><path d="M6.500 3.500v13l11-6.500z" /></svg></span>
       <span className="text-[15px] leading-[1.25] font-medium text-pretty">{v.title}<span className="block font-normal text-haze">{time(v.sec)}</span></span>
@@ -45,14 +45,14 @@ function Row({ list, label, play }: { list: Video[]; label: string; play: (v: Vi
   return <Carousel label={label} loop={list.length > 6} count={list.length} item={(i) => width(list[i])} render={(i, copy) => <Tile v={list[i]} play={play} copy={copy} />} />;
 }
 
-const REEL = VIDEOS.filter((v) => !v.wide).slice(0, 10);
-
 /** Home. */
-export function VideoReel() {
+export function VideoReel({ videos }: { videos: Video[] }) {
   const { play, player } = usePlayer();
+  const reel = videos.filter((v) => !v.wide).slice(0, 10);
+  if (!reel.length) return null;
   return <section aria-labelledby="reel" className="video-section mt-sec bg-mist pt-10 pb-8">
-    <div className="mx-auto mb-8 max-w-[1240px] px-page text-center"><h2 id="reel" data-lines className="t-h2">See Ed at work</h2><p data-rise className="t-lead mt-3 mb-5 text-slate">Home tours, client stories and straight advice, each in a few minutes or less.</p><Link href="/stories#videos" className="btn btn-ink">See all {VIDEOS.length} videos</Link></div>
-    <Row list={REEL} label="Videos of Ed at work" play={play} />
+    <div className="mx-auto mb-8 max-w-[1240px] px-page text-center"><h2 id="reel" data-lines className="t-h2">See Ed at work</h2><p data-rise className="t-lead mt-3 mb-5 text-slate">Home tours, client stories and straight advice, each in a few minutes or less.</p><Link href="/stories#videos" className="btn btn-ink">See all {videos.length} videos</Link></div>
+    <Row list={reel} label="Videos of Ed at work" play={play} />
     {player}
   </section>;
 }
@@ -60,15 +60,15 @@ export function VideoReel() {
 const KINDS = ["All videos", "Homes", "Clients", "Advice", "Community"] as const;
 
 /** Stories. Every video, with filters. */
-export function VideoLibrary() {
+export function VideoLibrary({ videos }: { videos: Video[] }) {
   const { play, player } = usePlayer();
   const [k, setK] = useState<(typeof KINDS)[number]>("All videos");
-  const shown = VIDEOS.filter((v) => k === "All videos" || v.kind === k);
+  const shown = videos.filter((v) => k === "All videos" || v.kind === k);
   return <section id="videos" className="video-section mt-sec bg-mist pt-10 pb-8">
     <div className="mx-auto mb-5 max-w-[1240px] px-page text-center"><h2 data-lines className="t-h2">Watch Ed work, in his own words</h2><p data-rise className="t-lead mt-3 text-slate">Home tours, clients, buying advice and community days. Homes shown may already be sold.</p></div>
     <div role="group" aria-label="Show videos about" className="mb-7 flex flex-wrap justify-center gap-2.5 px-page">{KINDS.map((x) => <button key={x} type="button" aria-pressed={k === x} onClick={() => setK(x)} className="chip">{x}</button>)}</div>
     <p role="status" className="sr-only">{shown.length} {shown.length === 1 ? "video" : "videos"}</p>
-    <Row key={k} list={shown} label={k} play={play} />
+    {shown.length ? <Row key={k} list={shown} label={k} play={play} /> : <p className="py-16 text-center">No videos here yet.</p>}
     {player}
   </section>;
 }

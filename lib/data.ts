@@ -35,13 +35,18 @@ export const MENU: [string, string, [string, string][]?][] = [
 ];
 
 export type Listing = {
-  slug: string; image: string; price: number; name: string; city: string; zip: string; county: (typeof COUNTIES)[number];
-  beds: number; baths: number; sqft: number; lot: number; tag?: "Just listed" | "Price drop";
-  featured?: boolean; type: "House" | "Commercial" | "Lot"; lon: number; lat: number; take: string;
+  slug: string; photos: [src: string, alt: string][]; price: number; name: string; city: string; zip: string; county: (typeof COUNTIES)[number];
+  beds: number; baths: number; sqft: number; lot: number; tag?: "Just listed" | "Price drop" | "Sold";
+  featured?: boolean; type: "House" | "Commercial" | "Lot"; lon: number; lat: number; take?: string; sample?: boolean;
+  /** [latitude, longitude], only when someone set the exact spot */
+  position?: [number, number];
 };
+export type Story = { photo?: string; quote: string; name: string; role: string };
+export type Vendor = { group: string; service: string; name: string; phone: string };
+export type Lender = { name: string; role: string; nmls: string; phone: string; email: string; photo?: string };
 
-// SAMPLE DATA. These are not real homes. Replace with the MLS feed before launch.
-export const LISTINGS: Listing[] = [
+// SAMPLE DATA. These are not real homes. The lists in this file fill an empty database; after that, edit them at /admin.
+const HOMES: (Omit<Listing, "photos"> & { image: string })[] = [
   { slug: "shingle-farmhouse-walnut-creek", image: "farm", price: 1295000, name: "Shingle farmhouse", city: "Walnut Creek", zip: "94596", county: "Contra Costa", beds: 4, baths: 3, sqft: 2410, lot: 0.21, tag: "Just listed", featured: true, type: "House", lon: -122.065, lat: 37.906, take: "A wraparound porch, a kitchen that opens to the garden, and three bedrooms on one floor. Ask about the age of the roof before you offer." },
   { slug: "mid-century-ranch-danville", image: "mid", price: 1480000, name: "Mid-century ranch", city: "Danville", zip: "94526", county: "Contra Costa", beds: 3, baths: 2, sqft: 1980, lot: 0.28, featured: true, type: "House", lon: -121.999, lat: 37.822, take: "Everything is on one level and the rooms get good light. Check whether the windows have been replaced." },
   { slug: "gabled-family-home-pleasant-hill", image: "gable", price: 985000, name: "Gabled family home", city: "Pleasant Hill", zip: "94523", county: "Contra Costa", beds: 4, baths: 2.5, sqft: 2130, lot: 0.16, tag: "Price drop", type: "House", lon: -122.067, lat: 37.948, take: "A practical layout at a lower price than before. Find out why it was reduced, then decide what it is worth to you." },
@@ -53,12 +58,15 @@ export const LISTINGS: Listing[] = [
   { slug: "modern-two-story-castro-valley", image: "dusk", price: 1390000, name: "Modern two-story", city: "Castro Valley", zip: "94546", county: "Alameda", beds: 4, baths: 3, sqft: 2350, lot: 0.17, type: "House", lon: -122.08, lat: 37.695, take: "Big windows make the evenings here. Ask what it costs to heat, and stand outside after dark to judge the street." },
   { slug: "white-modern-benicia", image: "white", price: 875000, name: "White modern", city: "Benicia", zip: "94510", county: "Solano", beds: 3, baths: 2, sqft: 1790, lot: 0.14, type: "House", lon: -122.158, lat: 38.09, take: "Clean lines and little to maintain. Check the drive to work over the bridge at the time you would make it." },
 ];
+export const LISTINGS: Listing[] = HOMES.map(({ image, ...l }) => ({ ...l, sample: true, photos: [[`/images/${image}.jpg`, `Front of the ${l.name.toLowerCase()}`], ["/images/kitchen.jpg", "Kitchen"], ["/images/living.jpg", "Living room"], ["/images/room.jpg", "Sitting room"]] }));
 
 // Homes on the home page. Put slugs in to choose them by hand; empty places fill themselves each week.
 // Confirm the ZIP and highest price with Ed.
 export const HOME_PICK = { zip: "94596", maxPrice: 1500000, slugs: [] as string[] };
 
 export const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+/** The line under a price. Lots have no rooms, so empty facts are left out. */
+export const facts = (l: Listing) => [l.beds && `${l.beds} bd`, l.baths && `${l.baths} ba`, l.sqft && `${l.sqft.toLocaleString("en-US")} sq ft`].filter(Boolean).join(", ") || (l.lot ? `${l.lot} acre lot` : "");
 export const shortMoney = (n: number) =>
   n >= 1e6 ? `$${(Math.floor(n / 1e4) / 100).toFixed(2)}m` : `$${Math.round(n / 1e3)}k`;
 
@@ -86,14 +94,14 @@ export const BUYER: Group[] = [
   { name: "Close", count: 16, tasks: ["Closing times and location coordinated", "All documents checked for signatures", "Escrow company has everything it needs", "Reminder to transfer utilities", "Everyone told of the closing times", "Title problems solved before closing", "Closing documents received and reviewed", "Closing figures reviewed", "Seller repairs confirmed", "Final walk-through done", "Last-minute issues resolved", "Commission paperwork signed by the brokerage", "At the closing with you", "Home warranty paperwork provided", "Keys and accessories handed over", "File closed out"], text: "Final walk-through, closing figures checked, keys handed over." },
 ];
 
-export const STORIES = [
-  { photo: "subir", quote: "Professional, attentive, and went above and beyond.", name: "Subir Ghosh and Kirtika Thapa", role: "Buyers" },
-  { photo: "mary", quote: "They made the whole transaction very smooth and easy.", name: "Mary Heath", role: "First-time buyer" },
-  { photo: "tiffany", quote: "Ed and his team are the GOAT!!", name: "Tiffany Simpson", role: "Buyer" },
-  { photo: "nadeesha", quote: "He truly took the time to listen.", name: "Nadeesha Dias", role: "Buyer" },
-  { photo: "maria", quote: "You guys made everything so easy.", name: "Maria Cristina Feria", role: "Buyer" },
-  { photo: "shammika", quote: "He guided us through every step.", name: "Shammika and Nalin Jayagoda", role: "First-time buyers" },
-  { photo: "luis", quote: "I felt that he had my best interest at heart.", name: "Luis Lopton", role: "Seller" },
+export const STORIES: Story[] = [
+  { photo: "/images/client-subir.jpg", quote: "Professional, attentive, and went above and beyond.", name: "Subir Ghosh and Kirtika Thapa", role: "Buyers" },
+  { photo: "/images/client-mary.jpg", quote: "They made the whole transaction very smooth and easy.", name: "Mary Heath", role: "First-time buyer" },
+  { photo: "/images/client-tiffany.jpg", quote: "Ed and his team are the GOAT!!", name: "Tiffany Simpson", role: "Buyer" },
+  { photo: "/images/client-nadeesha.jpg", quote: "He truly took the time to listen.", name: "Nadeesha Dias", role: "Buyer" },
+  { photo: "/images/client-maria.jpg", quote: "You guys made everything so easy.", name: "Maria Cristina Feria", role: "Buyer" },
+  { photo: "/images/client-shammika.jpg", quote: "He guided us through every step.", name: "Shammika and Nalin Jayagoda", role: "First-time buyers" },
+  { photo: "/images/client-luis.jpg", quote: "I felt that he had my best interest at heart.", name: "Luis Lopton", role: "Seller" },
 ];
 
 export const TEAM = [
@@ -104,7 +112,7 @@ export const TEAM = [
 
 export const GUIDES = ["10 helpful home buying secrets", "10 questions to ask when hiring a Realtor", "8 common home selling mistakes", "Considering for sale by owner", "Guide to finding the right home", "How to get more for your home", "Renting vs. buying", "Return on renovations guide", "Tips for an easier move", "Top 10 reasons to move"];
 
-export const VENDORS = [
+export const VENDORS: Vendor[] = [
   ["Inspection", "Home inspection", "Bay Area Home Inspections", "(415) 515-3355"],
   ["Inspection", "Home inspection", "Sequoia Home Inspections", "(415) 295-2277"],
   ["Pest", "Termite and pest", "Greater Bay Area Termite", "(925) 825-8527"],
@@ -112,10 +120,9 @@ export const VENDORS = [
   ["Roof", "Roof", "Cert-A-Roof", "(888) 766-3800"],
   ["Insurance", "Insurance", "TWFG Insurance Services", "(650) 218-9461"],
   ["Escrow", "Escrow and title", "Chicago Title Company", "(925) 288-8300"],
-] as const;
+].map(([group, service, name, phone]) => ({ group, service, name, phone }));
 
-// Add a lender here. Without a photo, the page shows initials.
-export const LENDERS: { name: string; role: string; nmls: string; phone: string; email: string; photo?: string }[] = [
+export const LENDERS: Lender[] = [
   { name: "Parti Pathmanathan", role: "Senior mortgage loan originator", nmls: "283103", phone: "510-435-9986", email: "parti@thehomeloanstore.com", photo: "/images/lender-parti.jpg" },
   { name: "Brian Reeg", role: "Loan officer", nmls: "251085", phone: "925-303-0915", email: "breeg@cmghomeloans.com", photo: "/images/lender-brian.jpg" },
   { name: "Agustin Gaxiola", role: "Loan officer", nmls: "2155260", phone: "415-871-6855", email: "agustin@singularityfunding.com", photo: "/images/lender-agustin.jpg" },

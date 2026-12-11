@@ -30,7 +30,8 @@ export default function Footer({ cta = true, flush = false }: { cta?: boolean; f
         {/* The existing legal pages. Move their text here before the old site is switched off. */}
         <a className="inline-block py-1 underline hover:text-white" href="https://www.realtored.net/privacy-policy">Privacy policy</a>.{" "}
         <a className="inline-block py-1 underline hover:text-white" href="https://www.realtored.net/terms-of-service">Terms of service</a>.{" "}
-        <Link className="inline-block py-1 underline hover:text-white" href="/accessibility">Accessibility</Link>.</p>
+        <Link className="inline-block py-1 underline hover:text-white" href="/accessibility">Accessibility</Link>.{" "}
+        <Link className="inline-block py-1 underline hover:text-white" href="/admin">Staff login</Link>.</p>
     </footer>
   );
 }
