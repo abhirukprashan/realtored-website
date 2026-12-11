@@ -17,7 +17,7 @@ export default function Nav({ light: onDark = false, over = false, bar = false }
   const light = onDark && !solid;
   const path = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
-  const on = (href: string) => path === href || path.startsWith(href + "/");
+  const on = (href: string) => path === href || href !== "/" && path.startsWith(href + "/");
 
   useEffect(() => {
     const wide = matchMedia("(min-width: 1024px)");
@@ -40,11 +40,17 @@ export default function Nav({ light: onDark = false, over = false, bar = false }
         <Image src="/images/ed-logo-dark.png" alt="" width={51} height={56} loading="eager" className={`h-auto w-full transition-opacity duration-300 ${light ? "opacity-0" : ""}`} />
         {onDark && <Image src="/images/ed-logo-light.png" alt="" width={51} height={56} loading="eager" className={`absolute inset-0 h-auto w-full transition-opacity duration-300 ${light ? "" : "opacity-0"}`} />}
       </Link>
-      <nav aria-label="Main" className="hidden gap-[34px] text-[16px] lg:flex">
-        {MENU.map(([t, h]) => <Link key={h} href={h} aria-current={on(h) ? "page" : undefined} className={`border-b-2 py-2.5 transition-colors duration-150 hover:border-current ${on(h) ? (path === "/about" && !solid ? "border-ink" : "border-poppy") : "border-transparent"}`}>{t}</Link>)}
+      <nav aria-label="Main" className="hidden gap-[18px] text-[17px] font-medium tracking-[-.01em] lg:flex xl:gap-[28px]" onKeyDown={(e) => { if (e.key === "Escape") (document.activeElement as HTMLElement).blur(); }}>
+        {MENU.map(([t, h, sub]) => <div key={h} className="group/menu relative">
+          <Link href={h} aria-current={on(h) ? "page" : undefined} className={`flex items-center gap-1 border-b-2 py-2.5 transition-colors duration-150 hover:border-current ${on(h) ? "border-current" : "border-transparent"}`}>{t}{sub && <Icon name="down" className="size-4! transition-transform duration-150 group-hover/menu:rotate-180" />}</Link>
+          {/* The gap above the panel is padding, so the pointer can cross it */}
+          {sub && <div className="invisible absolute top-full -left-5 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:opacity-100"><ul className="on-light rounded-2xl bg-white p-2 text-[16px] whitespace-nowrap text-ink shadow-[0_16px_40px_rgb(11_27_51/0.18)]">
+            {sub.map(([s, to]) => <li key={to}><Link href={to} onClick={(e) => e.currentTarget.blur()} className="block rounded-lg px-4 py-2.5 hover:bg-mist">{s}</Link></li>)}
+          </ul></div>}
+        </div>)}
       </nav>
-      <div className="hidden items-center justify-end gap-[22px] text-[16px] lg:flex">
-        <a href={`tel:${SITE.phone}`} className="underline-grow py-2.5">{SITE.phone}</a>
+      <div className="hidden items-center justify-end gap-[22px] text-[17px] font-medium lg:flex">
+        <a href={`tel:${SITE.phone}`} className="underline-grow py-2.5 whitespace-nowrap max-[1279px]:hidden">{SITE.phone}</a>
         <Link href="/contact" className={`btn btn-small ${light ? "btn-white" : "btn-ink"}`}>Talk to Ed</Link>
       </div>
       <button type="button" aria-label="Open menu" onClick={open} className="grid size-12 place-items-center rounded-full bg-white text-ink lg:hidden"><Icon name="menu" /></button>
@@ -55,7 +61,10 @@ export default function Nav({ light: onDark = false, over = false, bar = false }
           <button type="button" aria-label="Close menu" onClick={() => menu.current?.close()} className="grid size-12 place-items-center rounded-full bg-white text-ink"><Icon name="close" /></button>
         </div>
         <nav aria-label="Phone menu" className="mt-6 grid">
-          {MENU.map(([t, h]) => <Link data-menu-item key={h} href={h} aria-current={on(h) ? "page" : undefined} onClick={() => menu.current?.close()} className={`py-1.5 text-[44px] leading-[1.15] tracking-[-.045em] ${on(h) ? "text-poppy" : ""}`}>{t}</Link>)}
+          {MENU.map(([t, h, sub]) => <div data-menu-item key={h} className="border-b border-white/20 py-2">
+            <Link href={h} aria-current={on(h) ? "page" : undefined} onClick={() => menu.current?.close()} className={`block py-1 text-[34px] leading-[1.2] tracking-[-.04em] ${on(h) ? "underline decoration-2 underline-offset-8" : ""}`}>{t}</Link>
+            {sub && <div className="flex flex-wrap gap-x-5 text-haze">{sub.map(([s, to]) => <Link key={to} href={to} onClick={() => menu.current?.close()} className="py-2.5">{s}</Link>)}</div>}
+          </div>)}
         </nav>
         <div data-menu-item className="mt-8 grid gap-4 pb-8">
           <Link href="/contact" onClick={() => menu.current?.close()} className="btn">Talk to Ed</Link>

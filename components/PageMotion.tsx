@@ -27,7 +27,7 @@ export default function PageMotion() {
     const house = all(".hero-img");
     if (house.length) gsap.fromTo(house, { scale: 1.07, transformOrigin: "50% 100%" }, { scale: 1, duration: 1.8, ease: "power3.out", delay: wait - 0.1, clearProps: "transform,transformOrigin" });
     const pre = all("[data-pre]").map((el) => {
-      const s = SplitText.create(el, { type: "words", mask: "words", aria: "none", wordsClass: "pb-[.2em] -mb-[.2em]" });
+      const s = SplitText.create(el, { type: "words", mask: "words", aria: "none", wordsClass: "pre" });
       gsap.from(s.words, { yPercent: 120, duration: 0.8, ease: "power4.out", stagger: 0.07, delay: wait + 0.3 });
       return s;
     });
@@ -45,7 +45,7 @@ export default function PageMotion() {
     // Words darken one by one as the reader scrolls through them
     const fills = all("[data-fill]").map((el) => {
       const s = SplitText.create(el, { type: "words", aria: "none" });
-      gsap.fromTo(s.words, { opacity: 0.2 }, { opacity: 1, ease: "none", stagger: 0.5, scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 55%", scrub: 0.4 } });
+      gsap.fromTo(s.words, { opacity: 0.45 }, { opacity: 1, ease: "none", stagger: 0.5, scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 55%", scrub: 0.4 } });
       return s;
     });
     all("[data-zoom]").forEach((el) => gsap.fromTo(el, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom 60%", scrub: true } }));

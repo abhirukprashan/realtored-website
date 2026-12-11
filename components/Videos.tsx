@@ -33,7 +33,7 @@ function Tile({ v, play, copy }: { v: Video; play: (v: Video) => void; copy: boo
   return <button type="button" tabIndex={copy ? -1 : undefined} onClick={() => play(v)} aria-label={`Play video: ${v.title}, ${time(v.sec)}`} className="group relative block h-(--card) w-full overflow-hidden rounded-[20px] bg-ink text-left text-white -outline-offset-4">
     <Image src={`/videos/${v.id}.jpg`} alt="" fill sizes={v.wide ? "(max-width:800px) 82vw, 700px" : "(max-width:800px) 66vw, 350px"} draggable={false} className={`transition-transform duration-500 ease-out group-hover:scale-[1.03] ${v.wide ? "object-cover" : "object-cover"}`} />
     <span className="absolute inset-x-0 top-0 flex items-start gap-2.5 bg-linear-to-b from-ink via-ink/80 via-45% to-transparent p-3 pb-12">
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-150 group-hover:bg-poppy"><svg viewBox="0 0 20 20" aria-hidden="true" className="size-4 fill-current"><path d="M6.500 3.500v13l11-6.500z" /></svg></span>
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-150 group-hover:bg-royal group-hover:text-white"><svg viewBox="0 0 20 20" aria-hidden="true" className="size-4 fill-current"><path d="M6.500 3.500v13l11-6.500z" /></svg></span>
       <span className="text-[15px] leading-[1.25] font-medium text-pretty">{v.title}<span className="block font-normal text-haze">{time(v.sec)}</span></span>
     </span>
   </button>;

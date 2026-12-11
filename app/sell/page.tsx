@@ -13,8 +13,8 @@ const STEPS = [["Compare", "A full market analysis of similar homes sold near yo
 
 export default function Sell() {
   return <><main id="main">
-    <div id="value"><SubHero light img="/images/red.jpg" w={2600} h={2181} pre="Prepared, priced and" word="Sold." bg="linear-gradient(90deg,#4468AE,#5A78B9)" shade="linear-gradient(#fff 45%,#C3D6F5 80%)"
-      roof="0 100%,0 16.5%,23.65% 26%,32.2% 15.45%,62% 31.8%,62.05% 36.2%,68.6% 39.2%,68.6% 100%" vars={{ "--t": "16.5vw", "--y": "8.6vw", "--w": "34vw", "--tm": "36vw", "--ym": "38vw", "--wm": "42vw", "--sayw": "520px" }}>
+    <div id="value"><SubHero light img="/images/red.jpg" w={2600} h={2181} pre="Prepared, priced and" word="Sold." bg="var(--color-royal)" shade="linear-gradient(#fff 45%,#C3D6F5 80%)"
+      roof="0 100%,0 16.5%,23.65% 26%,32.2% 15.45%,62% 31.8%,62.05% 36.2%,68.6% 39.2%,68.6% 56.5%,78% 57%,86% 59.5%,100% 57%,100% 100%" vars={{ "--t": "16.5vw", "--y": "8.6vw", "--w": "34vw", "--tm": "36vw", "--ym": "38vw", "--wm": "42vw", "--sayw": "520px" }}>
       <div className="rounded-[28px] bg-ink p-5 md:rounded-[40px] md:p-7"><p className="mx-2 mb-5">Start with a free home value. Ed compares recent sales nearby and explains the number.</p><AddressForm className="max-w-none" /></div>
     </SubHero></div>
     <section className="grid-page gap-y-8 px-page pt-sec"><h2 data-lines className="t-h2 md:col-span-6">How Ed arrives at your price</h2><ol className="md:col-span-5 md:col-start-8">{STEPS.map(([t, x]) => <li data-rise key={t} className="border-t border-line pt-[22px] pb-[30px]"><h3 className="t-h3">{t}</h3><p className="mt-1.5 text-slate">{x}</p></li>)}</ol></section>

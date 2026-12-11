@@ -13,7 +13,7 @@ const moved: Record<string, string> = {
   "/Photos": "/stories",
   "/videos": "/stories#videos",
   "/success_stories.EdEdirisooriya": "/stories",
-  "/buying_tips.menu.EdEdirisooriya": "/buy",
+  "/buying_tips.menu.EdEdirisooriya": "/blog",
   "/selling_tips.menu.EdEdirisooriya": "/sell",
   "/featured-handpicked-listings": "/listings?show=featured",
   "/freeReport": "/resources#guides",
@@ -24,11 +24,11 @@ const moved: Record<string, string> = {
   "/landing/listings-email-alerts": "/listings",
   "/landing/whats-my-home-worth": "/sell",
   "/node/add/contactSite": "/contact",
-  "/node/add/distressed_sales": "/listings?show=foreclosures",
+  "/node/add/distressed_sales": "/listings",
   "/node/add/dream_home/lead_form_view": "/buy#search",
   "/node/add/free_home_valuation/lead_form_view": "/sell",
-  "/property/find/commercial": "/listings?show=commercial",
-  "/property/find/residential": "/listings",
+  "/property/find/commercial": "/listings?type=Commercial",
+  "/property/find/residential": "/listings?type=House",
 };
 
 const nextConfig: NextConfig = {

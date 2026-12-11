@@ -4,11 +4,12 @@
 @theme {
   --font-sans: var(--font-host), Arial, sans-serif;
   --color-ink: #0b1b33;
-  --color-navy: #1a3658;
-  --color-mist: #eaf0f6;
-  --color-poppy: #ffa62b;
+  --color-navy: #10256b;
+  --color-mist: #f3f4f7;
+  --color-royal: #16338f;
+  --color-gold: #e3b341;
   --color-slate: #4a5b70;
-  --color-steel: #7f97b3;
+  --color-steel: #9aa5b8;
   --color-line: #c9d4e0;
   --color-field: #8394a8;
   --color-haze: #b9c7d8;
@@ -17,6 +18,13 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1200px;
 }
+
+/* The main button and accent: royal blue on light areas, white on dark ones */
+@theme inline {
+  --color-accent: var(--accent);
+}
+:root, .on-dark .on-light { --accent: var(--color-royal); --on-accent: #fff; --accent-hover: var(--color-navy); }
+.on-dark { --accent: #fff; --on-accent: var(--color-ink); --accent-hover: #dfe4ef; }
 
 :root {
   --m: 20px;
@@ -76,10 +84,10 @@
 
 @layer components {
   .btn {
-    @apply inline-flex h-[52px] shrink-0 items-center justify-center gap-3 rounded-full bg-poppy px-[26px] text-[16px] leading-none font-medium whitespace-nowrap text-ink transition-colors duration-150 hover:bg-[#ffb950] disabled:opacity-50;
+    @apply inline-flex h-[52px] shrink-0 items-center justify-center gap-3 rounded-full bg-accent px-[26px] text-[16px] leading-none font-medium whitespace-nowrap text-(--on-accent) transition-colors duration-150 hover:bg-(--accent-hover) disabled:opacity-50;
   }
   .btn-ink { @apply bg-ink text-white hover:bg-navy; }
-  .btn-white { @apply bg-white hover:bg-mist; }
+  .btn-white { @apply bg-white text-ink hover:bg-mist; }
   .btn-outline { @apply bg-transparent text-inherit shadow-[inset_0_0_0_1.5px_currentColor] hover:bg-ink hover:text-white; }
   .btn-small { @apply h-11 px-5; }
   .chip {
@@ -102,6 +110,7 @@
     background-position: right 14px center;
     background-size: 20px;
   }
+  @media (max-width: 359px) { .field { padding-inline: 12px; } select.field { padding-right: 34px; background-position: right 8px center; } }
   /* Frosted glass. The ink tint keeps white text above 4.5:1 even over white walls. */
   .glass {
     background: linear-gradient(120deg, rgb(11 27 51 / 0.54), rgb(11 27 51 / 0.64));
@@ -135,7 +144,7 @@
 .hero-main .hero-sky { mask-image: linear-gradient(transparent, #000 22%); }
 .hero-main .hero-roof { clip-path: polygon(3.75% 100%, 3.75% 66%, 14.67% 53.7%, 40.9% 65.5%, 54.67% 58.15%, 66.4% 65.6%, 66.4% 73.5%, 67.9% 74.7%, 100% 84%, 100% 100%); }
 .hero-main .hero-word { font-size: 23.4vw; left: 4vw; bottom: calc(100px + 55vw); letter-spacing: -0.055em; background-image: linear-gradient(#fff 50%, #9cc2ee 84%); }
-.hero-main .hero-word span { color: transparent; background: var(--color-poppy); background-clip: text; -webkit-background-clip: text; padding-right: 0.1em; }
+.hero-main .hero-word span { color: transparent; background: #fff; background-clip: text; -webkit-background-clip: text; padding-right: 0.1em; }
 .hero-main .hero-pre { bottom: calc(100px + 80vw); font-size: min(38px, 9.6vw); }
 .hero-card { display: none; }
 
@@ -158,7 +167,8 @@
 /* Buy and Sell */
 .hero-sub { height: 720px; }
 .hero-sub .hero-img { position: absolute; max-width: none; left: 0; top: var(--tm); width: 215vw; height: auto; aspect-ratio: var(--ar); }
-.hero-sub .hero-sky { mask-image: linear-gradient(transparent, #000 22%); }
+/* Multiplied over royal, so any sky photo turns royal blue. The roof layer keeps the house in true color. */
+.hero-sub .hero-sky { mask-image: linear-gradient(transparent, #000 22%); mix-blend-mode: multiply; }
 .hero-sub .hero-word { font-size: var(--wm); top: var(--ym); left: 2.4vw; }
 .hero-sub .hero-pre { top: 100px; font-size: min(40px, 10vw); }
 .hero-say { position: absolute; left: 20px; right: 20px; bottom: 24px; }
@@ -171,8 +181,8 @@
 }
 
 /* About */
-.hero-about { height: 720px; background: var(--color-poppy); color: var(--color-ink); }
-.hero-about .hero-word { color: var(--color-ink); font-size: 78vw; top: 27vw; }
+.hero-about { height: 720px; background: var(--color-royal); }
+.hero-about .hero-word { color: #fff; font-size: 78vw; top: 27vw; }
 .hero-about .hero-pre { top: 100px; font-size: 40px; }
 .hero-about .hero-ed { position: absolute; width: 108vw; max-width: none; height: auto; right: -20vw; bottom: -13vw; }
 @media (min-width: 801px) {
@@ -231,3 +241,7 @@ dialog::backdrop { background: rgb(11 27 51 / 0.6); }
 @media (min-width: 1200px) and (max-width: 1499px) and (min-aspect-ratio: 19/10) and (max-height: 900px) {
   .hero-card { scale: 0.8; }
 }
+
+/* Room for descenders inside the mask that each hero word rises through */
+.pre { padding-bottom: 0.2em; }
+.pre-mask { margin-bottom: -0.2em; }

@@ -21,14 +21,13 @@ export default function HomeHero() {
     <div data-word-layer className="hero-layer" aria-hidden="true"><div data-word data-intro className="hero-word">Realtor<span>ed</span></div></div>
     <Image {...pic} alt="" aria-hidden className="hero-img hero-roof" />
     <Nav light over />
-    <h1 data-intro className="hero-pre"><span data-pre>Real estate just got</span><span className="sr-only"> Realtored</span></h1>
+    <h1 data-intro className="hero-pre"><span data-pre>Buy or sell with</span><span className="sr-only"> Realtored</span></h1>
 
     <div data-intro className="hero-card z-10"><Link href="/sell#tasks" className="group block rounded-3xl bg-white py-4 pr-[18px] pl-5 text-[16px] leading-[1.35] text-slate">
-      <span className="mb-2 flex items-center">
-        <strong className="text-[48px] leading-none tracking-[-.05em] text-ink tabular-nums" data-count>90</strong>
-        <span className="ml-4 flex">{TEAM.map((p) => <span key={p.name} className="oval -ml-[7px] h-[46px] w-[34px] border-2 border-white" style={{ background: p.bg }}><Image src={p.src} alt="" fill sizes="68px" className="object-cover" style={{ objectPosition: p.pos }} /></span>)}</span>
-        <span className="ml-auto grid size-11 place-items-center rounded-full bg-ink text-white"><Icon name="arrow" className="-rotate-45 transition-transform duration-150 group-hover:rotate-0" /></span>
-      </span>ways Ed’s team works for every buyer and seller.</Link></div>
+      <span className="mb-3 flex items-center pl-[7px]">
+        {TEAM.map((p) => <span key={p.name} className="oval -ml-[7px] h-[58px] w-[43px] border-2 border-white" style={{ background: p.bg }}><Image src={p.src} alt="" fill sizes="86px" className="object-cover" style={{ objectPosition: p.pos }} /></span>)}
+        <span className="ml-auto grid size-11 place-items-center rounded-full bg-royal text-white"><Icon name="arrow" className="-rotate-45 transition-transform duration-150 group-hover:rotate-0" /></span>
+      </span><strong className="block text-[20px] leading-[1.25] tracking-[-.02em] text-ink">90 ways we help our clients</strong>See what Ed’s team does for you.</Link></div>
 
     <form data-intro className="absolute inset-x-5 bottom-6 z-10 grid gap-3.5 glass rounded-[28px] p-4 md:inset-x-[var(--m)] md:bottom-8 md:h-[92px] md:grid-cols-[auto_1fr_auto] md:items-center md:rounded-full md:py-3.5 md:pr-3.5 md:pl-[18px]" onSubmit={(e) => {
       e.preventDefault();
@@ -45,7 +44,7 @@ export default function HomeHero() {
         ? <label key="sell" className={`${cell} md:border-l md:border-white/20`}><span className={label}>Your address</span><input name="address" required autoComplete="street-address" placeholder="Street, city" className={input} /></label>
         : <div key="buy" className="grid md:grid-cols-[1.4fr_1fr] xl:grid-cols-[1.4fr_1fr_1fr]">
           <label className={`${cell} md:border-l md:border-white/20`}><span className={label}>Where</span><input name="where" placeholder="City, ZIP or address" className={input} /></label>
-          {([["type", "Home type", [["", "Any"], ["House", "House"], ["Commercial", "Commercial"]], "md:block"], ["price", "Price", [["", "Any"], ["1000000", "Up to $1m"], ["1500000", "Up to $1.5m"], ["2000000", "Up to $2m"], ["2500000", "Up to $2.5m"]], "xl:block"]] as const).map(([n, t, o, show]) =>
+          {([["type", "Property type", [["", "Any"], ["House", "Residential"], ["Commercial", "Commercial"], ["Lot", "Empty lot"]], "md:block"], ["price", "Price", [["", "Any"], ["1000000", "Up to $1m"], ["1500000", "Up to $1.5m"], ["2000000", "Up to $2m"], ["2500000", "Up to $2.5m"]], "xl:block"]] as const).map(([n, t, o, show]) =>
             <label key={n} className={`${cell} relative hidden border-l border-white/20 ${show}`}><span className={label}>{t}</span><select name={n} className={input}>{o.map(([v, x]) => <option key={v} value={v}>{x}</option>)}</select><Icon name="down" className="pointer-events-none absolute right-5 bottom-1" /></label>)}
         </div>}
       <button className="btn h-14 px-[34px] md:h-16">{sell ? "Get my value" : "Search homes"}</button>

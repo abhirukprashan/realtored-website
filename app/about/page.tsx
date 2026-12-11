@@ -11,8 +11,8 @@ const WAYS = [["Explains the money", "Loan options, net proceeds and monthly cos
 
 export default function About() {
   return <><main id="main">
-    <div className="hero hero-about">
-      <Nav over />
+    <div className="hero hero-about on-dark">
+      <Nav light over />
       <h1 data-intro className="hero-pre"><span data-pre>Hello, I’m</span><span className="sr-only"> Ed.</span></h1>
       <div data-word-layer className="hero-layer" aria-hidden="true"><div data-word data-intro className="hero-word">Ed.</div></div>
       <Image src="/images/ed-cutout.png" alt="Ed Edirisooriya" width={967} height={919} preload sizes="(max-width:800px) 108vw, 53vw" data-intro data-ed className="hero-ed" />

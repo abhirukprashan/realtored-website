@@ -83,8 +83,8 @@ export function AddressForm({ className = "" }: { className?: string }) {
     const a = String(new FormData(e.currentTarget).get("address")).trim();
     open({ kind: "Home value", title: "Where should Ed send your value?", details: a, button: "Get my value" });
   }}>
-    <Icon name="pin" className="ml-3 md:ml-5" />
+    <Icon name="pin" className="ml-3 max-[359px]:hidden md:ml-5" />
     <input name="address" required aria-label="Your address" autoComplete="street-address" placeholder="Your address" className="h-[52px] w-full min-w-0 bg-transparent px-2.5 placeholder:text-[#5a6b80] focus:outline-none" />
-    <button className="btn max-sm:px-[18px]">Get my value</button>
+    <button className="btn max-sm:px-[18px] max-[359px]:px-3">Get my value</button>
   </form>;
 }
