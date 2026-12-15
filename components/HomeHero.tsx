@@ -25,7 +25,7 @@ export default function HomeHero() {
 
     <div data-intro className="hero-card z-10"><Link href="/sell#tasks" className="group block rounded-3xl bg-white py-4 pr-[18px] pl-5 text-[16px] leading-[1.35] text-slate">
       <span className="mb-3 flex items-center pl-[7px]">
-        {TEAM.map((p) => <span key={p.name} className="oval -ml-[7px] h-[58px] w-[43px] border-2 border-white" style={{ background: p.bg }}><Image src={p.src} alt="" fill sizes="86px" className="object-cover" style={{ objectPosition: p.pos }} /></span>)}
+        {TEAM.map((p) => <span key={p.name} className="oval -ml-[7px] h-[58px] w-[43px] border-2 border-white" style={{ background: p.bg }}><Image src={p.face ?? p.src} alt="" fill sizes="86px" className="object-cover" style={{ objectPosition: p.pos }} /></span>)}
         <span className="ml-auto grid size-11 place-items-center rounded-full bg-royal text-white"><Icon name="arrow" className="-rotate-45 transition-transform duration-150 group-hover:rotate-0" /></span>
       </span><strong className="block text-[20px] leading-[1.25] tracking-[-.02em] text-ink">90 ways we help our clients</strong>See what Ed’s team does for you.</Link></div>
 

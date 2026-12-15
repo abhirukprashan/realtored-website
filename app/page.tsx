@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import Ticks from "@/components/Ticks";
 import { VideoReel } from "@/components/Videos";
 import { AddressForm } from "@/components/Lead";
-import { Card, Oval, Quote, TextLink } from "@/components/Bits";
+import { Brokerage, Card, Oval, Quote, TextLink } from "@/components/Bits";
 import { Link } from "@/components/Transition";
 import { getHomePick, getListings, getVideos } from "@/lib/content";
 import { SELLER } from "@/lib/data";
@@ -19,7 +19,7 @@ export default async function Home() {
   return <><main id="main">
     <HomeHero />
     <section className="grid-page items-center gap-y-10 px-page pt-sec">
-      <Oval src="/images/ed-cutout.png" alt="Ed Edirisooriya" bg="var(--color-royal)" className="aspect-[400/547] w-full max-w-[min(78vw,400px)] md:col-span-4" />
+      <Oval src="/images/ed.webp" alt="Ed Edirisooriya" bg="var(--color-royal)" className="aspect-[400/547] w-full max-w-[min(78vw,400px)] md:col-span-4" />
       <div className="md:col-span-7 md:col-start-6">
         <h2 data-fill className="t-h2">You get straight answers on price, financing and risk before you sign anything.</h2>
         <p data-rise className="t-lead mt-8 mb-9 max-w-[640px] text-slate">Ed has worked in lending, in investing and in real estate. He negotiates for individuals and families across the Bay Area, with a small team that keeps every deadline in view.</p>
@@ -34,6 +34,8 @@ export default async function Home() {
       </div>
       {homes.some((l) => l.sample) && <p className="t-sm mt-8 text-slate">Sample homes, shown to preview the design. They are not for sale.</p>}
     </section>
+
+    <Brokerage />
 
     <VideoReel videos={videos} />
 

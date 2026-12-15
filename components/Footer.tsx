@@ -5,7 +5,7 @@ import { SITE, SOCIAL } from "@/lib/data";
 const COLS: [string, [string, string][]][] = [
   ["Homes", [["All listings", "/listings"], ["Featured", "/listings?show=featured"], ["Residential", "/listings?type=House"], ["Commercial", "/listings?type=Commercial"], ["Empty lots", "/listings?type=Lot"]]],
   ["Services", [["Buy", "/buy"], ["Sell", "/sell"], ["Home value", "/sell#value"], ["Lenders", "/lenders"], ["Resources", "/resources"]]],
-  ["Contact", [[SITE.phone, `tel:${SITE.phone}`], ["Email Ed", `mailto:${SITE.email}`], ["About", "/about"], ["Stories", "/stories"], ["Blog", "/blog"]]],
+  ["Contact", [[SITE.phone, `tel:${SITE.phone}`], [SITE.phone2, `tel:${SITE.phone2}`], ["Email Ed", `mailto:${SITE.email}`], ["About", "/about"], ["Stories", "/stories"], ["Blog", "/blog"]]],
 ];
 
 export default function Footer({ cta = true, flush = false }: { cta?: boolean; flush?: boolean }) {
@@ -23,10 +23,10 @@ export default function Footer({ cta = true, flush = false }: { cta?: boolean; f
           <div><p className="text-[20px] leading-[1.3] font-medium">{SITE.name}</p><p className="text-haze">{SITE.license}<br />{SITE.office}<br />{SITE.street}<br />{SITE.city}</p></div>
         </div>
         {COLS.map(([t, ls]) => <div key={t} className="md:col-span-3 lg:col-span-2"><p className="mb-2 text-[20px] font-medium">{t}</p><ul className="text-haze">{ls.map(([n, h]) => <li key={n}>{h[0] === "/" ? <Link href={h} className="inline-block py-1.5 hover:text-white">{n}</Link> : <a href={h} className="inline-block py-1.5 hover:text-white">{n}</a>}</li>)}</ul></div>)}
-        <div className="md:col-span-3 lg:col-span-2"><Image src="/images/kw.jpg" alt="Keller Williams" width={104} height={66} /></div>
+        <div className="md:col-span-3 lg:col-span-2"><Image src="/images/strategy-logo.svg" alt="Strategy in Real Estate" width={573} height={202} className="h-auto w-[190px] max-w-full" /></div>
       </div>
       <ul aria-label="Ed on social media" className="t-sm mt-10 flex flex-wrap gap-x-7 border-t border-white/20 pt-5">{SOCIAL.map(([n, h]) => <li key={n}><a href={h} target="_blank" rel="noreferrer" className="underline-grow inline-block py-2.5">{n}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
-      <p className="mt-8 text-[14px] leading-normal text-haze">KW Realty East Bay. Each office is independently owned and operated. Equal Housing Opportunity.{" "}
+      <p className="mt-8 text-[14px] leading-normal text-haze">Strategy in Real Estate. Equal Housing Opportunity.{" "}
         {/* The existing legal pages. Move their text here before the old site is switched off. */}
         <a className="inline-block py-1 underline hover:text-white" href="https://www.realtored.net/privacy-policy">Privacy policy</a>.{" "}
         <a className="inline-block py-1 underline hover:text-white" href="https://www.realtored.net/terms-of-service">Terms of service</a>.{" "}

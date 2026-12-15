@@ -11,12 +11,12 @@ const host = Host_Grotesk({ variable: "--font-host", subsets: ["latin"], weight:
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "Ed Edirisooriya, REALTOR® in Walnut Creek, CA", template: "%s | Ed Edirisooriya, REALTOR®" },
-  description: "Buy or sell a home in the East Bay with Ed Edirisooriya of KW Realty East Bay. Straight answers on price, financing and risk before you sign anything.",
+  description: "Buy or sell a home in the East Bay with Ed Edirisooriya of Strategy in Real Estate. Straight answers on price, financing and risk before you sign anything.",
   openGraph: { images: ["/images/hero.jpg"], type: "website" },
 };
 
 const agent = {
-  "@context": "https://schema.org", "@type": "RealEstateAgent", name: SITE.name, url: SITE.url, telephone: SITE.phone, email: SITE.email,
+  "@context": "https://schema.org", "@type": "RealEstateAgent", name: SITE.name, url: SITE.url, telephone: [SITE.phone, SITE.phone2], email: SITE.email, knowsLanguage: ["en", "es"],
   address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: "Walnut Creek", addressRegion: "CA", postalCode: "94596", addressCountry: "US" },
   parentOrganization: { "@type": "Organization", name: SITE.office },
 };

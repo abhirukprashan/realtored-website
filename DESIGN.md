@@ -37,7 +37,7 @@ Each main page opens with a single giant word standing behind a real building, o
 - Text on royal is white (11:1). Text on gold is ink (8.7:1).
 - Royal also marks the chosen map pin and the chosen group of lines.
 - Gold means "Featured" and nothing else.
-- Keller Williams red appears only in the KW mark.
+- Strategy in Real Estate green `#053b21` (`forest`) appears only in the brokerage band on Home and About, behind its gold logo. Everything else stays Ed’s blue, gold and white.
 
 ## Type
 
@@ -81,7 +81,8 @@ The phone layout runs up to 800 px. Between 801 and 1199 px, the desktop grid sc
 
 - ED letters only: no oval, ring, box or shadow.
 - `ed-logo-light.png` (cream) goes on royal and other dark backgrounds. `ed-logo-dark.png` (navy) goes on white and mist.
-- The header shows the letters alone. The footer pairs them with Ed's name and "REALTOR®, DRE 02187575".
+- `strategy-logo.svg` (gold) goes on forest and ink only. `strategy-mark.svg`, its hexagon alone, also works on white.
+- The header shows the letters, a thin line, then the Strategy hexagon and name. The footer pairs them with Ed's name and "REALTOR®, DRE 02187575".
 - Smallest width is 38 px. Leave half its width clear on every side.
 
 ## The roofline hero
@@ -152,7 +153,7 @@ Never invent figures, reviews or sales. Testimonials use exact words and real na
 
 ## Required wording
 
-- **Every page:** Ed's name, REALTOR®, DRE 02187575, KW Realty East Bay, office address, "Each office is independently owned and operated", Equal Housing Opportunity, and privacy, terms and accessibility links.
+- **Every page:** Ed's name, REALTOR®, DRE 02187575, Strategy in Real Estate, office address, Equal Housing Opportunity, and privacy, terms and accessibility links.
 - **Forms:** the consent wording, with an unticked box.
 - **Lenders and vendors:** "Listed for convenience, not as an endorsement."
 - **Calculator:** "An estimate, not a loan offer", with assumptions shown. Property tax is 1.25% of price a year.
@@ -168,15 +169,15 @@ Never invent figures, reviews or sales. Testimonials use exact words and real na
 
 ## Still needed from Ed
 
-1. The right phone number. The design uses 925-818-0848.
+1. The brokerage’s own DRE license number, and its approval of how its logo is used.
 2. The web address: realtored.net or edrealty.ca.
 3. The towns he covers in Contra Costa, Alameda and Solano counties.
 4. The MLS feed and its display rules. Current homes, prices and maps are samples.
-5. Vector logo files, and the approved KW East Bay mark.
+5. Vector files of the ED letters.
 6. Written permission from each client quoted or pictured.
 7. Approval to use "Realtored", given the REALTOR® trademark rules.
 8. Approval of all new wording, including "Ed's take" and the blog articles.
 9. The ZIP and highest price for the home page picks. Now 94596 and $1.5m.
 10. His final lender list, with permission to use each photo.
-11. New photos of Ed.
+11. Whether Bob Winegarner is still on the team after the move from Keller Williams.
 12. The addresses of his Google and Yelp review pages.

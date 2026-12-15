@@ -63,7 +63,7 @@ export function LeadForm({ kind, details = "", button = "Send to Ed", contactLab
     </div>
     {message && <label className="t-sm mt-5 block font-medium">What is on your mind?<textarea name="message" maxLength={2000} placeholder="A sentence or two is plenty" className="field" /></label>}
     <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-    <label className="t-sm my-6 flex gap-3 text-slate"><input type="checkbox" name="consent" className="mt-0.5 size-6 shrink-0 accent-ink" {...aria("consent")} /><span>I agree to be contacted by KW Realty East Bay by email, phone and text. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out.{error("consent")}</span></label>
+    <label className="t-sm my-6 flex gap-3 text-slate"><input type="checkbox" name="consent" className="mt-0.5 size-6 shrink-0 accent-ink" {...aria("consent")} /><span>I agree to be contacted by Ed Edirisooriya and Strategy in Real Estate by email, phone and text. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out.{error("consent")}</span></label>
     <button className="btn max-sm:w-full" disabled={disabled || state === "busy"}>{state === "busy" ? "Sending" : button}</button>
     {state === "failed" && <p role="alert" className="mt-4 text-[#b3261e]">That did not go through. Please call or text <a className="underline" href={`tel:${SITE.phone}`}>{SITE.phone}</a>.</p>}
   </form>;

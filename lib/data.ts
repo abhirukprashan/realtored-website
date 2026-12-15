@@ -1,11 +1,11 @@
 export const SITE = {
   name: "Ed Edirisooriya",
   url: "https://www.realtored.net",
-  // Confirm with Ed: other numbers also appear on the old site and flyers.
   phone: "925-818-0848",
-  email: "Ed.Edirisooriya@kw.com",
+  phone2: "707-741-1365",
+  email: "ed@strategyinre.com",
   license: "REALTOR®, DRE 02187575",
-  office: "KW Realty East Bay",
+  office: "Strategy in Real Estate",
   street: "201 N Civic Dr, Ste 130",
   city: "Walnut Creek, CA 94596",
 };
@@ -105,7 +105,7 @@ export const STORIES: Story[] = [
 ];
 
 export const TEAM = [
-  { name: "Ed Edirisooriya", role: "REALTOR®, DRE 02187575", text: "Guidance, strategy and negotiation.", src: "/images/ed-cutout.png", bg: "var(--color-royal)", pos: "50% 0" },
+  { name: "Ed Edirisooriya", role: "REALTOR®, DRE 02187575", text: "Guidance, strategy and negotiation.", src: "/images/ed.webp", face: "/images/ed-face.webp", bg: "var(--color-royal)", pos: "50% 0" },
   { name: "Bob Winegarner", role: "Broker-Associate, DRE 01164446", text: "Supports the team and checks that every transaction meets compliance standards.", src: "/images/bob.jpg", bg: "#222", pos: "50% 20%" },
   { name: "Lovely Joy Espinido", role: "Executive Assistant", text: "Keeps paperwork moving and clients supported at each step.", src: "/images/lovely.jpg", bg: "#ddd", pos: "55% 0" },
 ];
