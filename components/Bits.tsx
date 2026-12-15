@@ -30,7 +30,7 @@ export function Brokerage() {
   return <section aria-label="Ed’s brokerage" className="on-dark mt-sec bg-forest px-page py-16 text-white md:py-20"><div className="grid-page items-center gap-y-10">
     <Image src="/images/strategy-logo.svg" alt="Strategy in Real Estate" width={573} height={202} className="h-auto w-full max-w-[400px] md:col-span-5" />
     <div className="md:col-span-6 md:col-start-7"><p data-lines className="t-h3">Your strategic real estate partner</p><p className="t-lead mt-3">Experience. Integrity. White glove service.</p>
-      <ul className="mt-7 flex flex-wrap gap-2.5 font-medium"><li className="rounded-full border border-gold px-4 py-2">Over 200 households helped</li><li lang="es" className="rounded-full bg-gold px-4 py-2 text-ink">Se habla español</li></ul></div>
+      <ul className="mt-7 flex flex-wrap gap-2.5 font-medium"><li className="rounded-full border border-gold px-4 py-2">Over 200 households helped</li><li className="rounded-full bg-gold px-4 py-2 text-ink">Spanish spoken</li></ul></div>
   </div></section>;
 }
 
