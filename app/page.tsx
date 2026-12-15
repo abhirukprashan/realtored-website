@@ -22,8 +22,8 @@ export default async function Home() {
       <Oval src="/images/ed.webp" alt="Ed Edirisooriya" bg="var(--color-royal)" className="aspect-[400/547] w-full max-w-[min(78vw,400px)] md:col-span-4" />
       <div className="md:col-span-7 md:col-start-6">
         <h2 data-fill className="t-h2">You get straight answers on price, financing and risk before you sign anything.</h2>
-        <p data-rise className="t-lead mt-8 mb-9 max-w-[640px] text-slate">Ed has worked in lending, in investing and in real estate. He negotiates for individuals and families across the Bay Area, with a small team that keeps every deadline in view.</p>
-        <TextLink href="/about">Meet Ed and the team</TextLink>
+        <p data-rise className="t-lead mt-8 mb-9 max-w-[640px] text-slate">Ed has worked in lending, in investing and in real estate. He negotiates for individuals and families across the Bay Area and keeps every deadline in view.</p>
+        <TextLink href="/about">Meet Ed</TextLink>
       </div>
     </section>
 
@@ -48,7 +48,7 @@ export default async function Home() {
     </section>
 
     <section className="px-page pt-sec">
-      <div className="grid-page mb-14 items-end gap-y-4"><h2 data-lines className="t-h2 md:col-span-7">90 things Ed’s team does to sell your home</h2><p className="text-slate md:col-span-4 md:col-start-9">One line for each task, grouped by stage. Choose a stage to read what is in it.</p></div>
+      <div className="grid-page mb-14 items-end gap-y-4"><h2 data-lines className="t-h2 md:col-span-7">90 things Ed does to sell your home</h2><p className="text-slate md:col-span-4 md:col-start-9">One line for each task, grouped by stage. Choose a stage to read what is in it.</p></div>
       <Ticks groups={SELLER} start={2} view="tasks" />
     </section>
 

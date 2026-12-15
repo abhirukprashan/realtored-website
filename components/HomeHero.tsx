@@ -5,7 +5,6 @@ import Icon from "./Icon";
 import Nav from "./Nav";
 import { useLead } from "./Lead";
 import { Link, useGo } from "./Transition";
-import { TEAM } from "@/lib/data";
 
 const pic = { src: "/images/hero.jpg", width: 2880, height: 1410, sizes: "(max-width:800px) 270vw, 111vw", preload: true };
 const label = "block text-[14px] leading-[1.4] text-white/90";
@@ -25,9 +24,9 @@ export default function HomeHero() {
 
     <div data-intro className="hero-card z-10"><Link href="/sell#tasks" className="group block rounded-3xl bg-white py-4 pr-[18px] pl-5 text-[16px] leading-[1.35] text-slate">
       <span className="mb-3 flex items-center pl-[7px]">
-        {TEAM.map((p) => <span key={p.name} className="oval -ml-[7px] h-[58px] w-[43px] border-2 border-white" style={{ background: p.bg }}><Image src={p.face ?? p.src} alt="" fill sizes="86px" className="object-cover" style={{ objectPosition: p.pos }} /></span>)}
+        <span className="oval -ml-[7px] h-[58px] w-[43px] bg-royal"><Image src="/images/ed-face.webp" alt="" fill sizes="86px" className="object-cover" /></span>
         <span className="ml-auto grid size-11 place-items-center rounded-full bg-royal text-white"><Icon name="arrow" className="-rotate-45 transition-transform duration-150 group-hover:rotate-0" /></span>
-      </span><strong className="block text-[20px] leading-[1.25] tracking-[-.02em] text-ink">90 ways we help our clients</strong>See what Ed’s team does for you.</Link></div>
+      </span><strong className="block text-[20px] leading-[1.25] tracking-[-.02em] text-ink">90 ways we help our clients</strong>See what Ed does for you.</Link></div>
 
     <form data-intro className="absolute inset-x-5 bottom-6 z-10 grid gap-3.5 glass rounded-[28px] p-4 md:inset-x-[var(--m)] md:bottom-8 md:h-[92px] md:grid-cols-[auto_1fr_auto] md:items-center md:rounded-full md:py-3.5 md:pr-3.5 md:pl-[18px]" onSubmit={(e) => {
       e.preventDefault();

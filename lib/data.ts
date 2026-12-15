@@ -104,12 +104,6 @@ export const STORIES: Story[] = [
   { photo: "/images/client-luis.jpg", quote: "I felt that he had my best interest at heart.", name: "Luis Lopton", role: "Seller" },
 ];
 
-export const TEAM = [
-  { name: "Ed Edirisooriya", role: "REALTOR®, DRE 02187575", text: "Guidance, strategy and negotiation.", src: "/images/ed.webp", face: "/images/ed-face.webp", bg: "var(--color-royal)", pos: "50% 0" },
-  { name: "Bob Winegarner", role: "Broker-Associate, DRE 01164446", text: "Supports the team and checks that every transaction meets compliance standards.", src: "/images/bob.jpg", bg: "#222", pos: "50% 20%" },
-  { name: "Lovely Joy Espinido", role: "Executive Assistant", text: "Keeps paperwork moving and clients supported at each step.", src: "/images/lovely.jpg", bg: "#ddd", pos: "55% 0" },
-];
-
 export const GUIDES = ["10 helpful home buying secrets", "10 questions to ask when hiring a Realtor", "8 common home selling mistakes", "Considering for sale by owner", "Guide to finding the right home", "How to get more for your home", "Renting vs. buying", "Return on renovations guide", "Tips for an easier move", "Top 10 reasons to move"];
 
 export const VENDORS: Vendor[] = [

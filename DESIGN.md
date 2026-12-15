@@ -107,7 +107,7 @@ The word is decoration. Screen readers get the full sentence from one `h1`. Phot
 - **Hero search bar:** frosted glass. An ink tint of at least 54% over a 22 px blur, with a thin white edge. It is the only glass on the site.
 - **Video tile:** a tall cover with 20 px corners, the one photo shape that is rounded. Play button, title and length sit on an ink fade at the top. Sentence case, no emoji. YouTube loads only after a press.
 - **Video carousel:** on mist, under a centered heading and one ink button. Cards run off both edges of the screen. Their height follows the screen, so heading, cards and controls show in one view.
-- **Proof card:** the team's faces, then "90 ways we help our clients" as a plain line. No oversized number.
+- **Proof card:** Ed's face, then "90 ways we help our clients" as a plain line. No oversized number.
 - **Listing on a phone:** "See it with Ed" sits under the price and jumps to the booking panel.
 - **Dashboard (/admin, "Staff login" at the bottom of the footer):** Same fields, pills and type as the site. Photo header behind ribbed glass with the greeting and tabs, then white cards with rounded corners (the only place cards are rounded). Charts use royal, gold only for Sold and Featured. Every number comes from the database. No scroll animation. Errors sit under their field and say how to fix it. Deleting asks first.
 - **Listings bar:** On phones and tablets the categories scroll sideways in one row. categories sit above the search fields. Featured comes first, in gold, then All, Residential, Commercial and Empty lots.
@@ -179,5 +179,5 @@ Never invent figures, reviews or sales. Testimonials use exact words and real na
 8. Approval of all new wording, including "Ed's take" and the blog articles.
 9. The ZIP and highest price for the home page picks. Now 94596 and $1.5m.
 10. His final lender list, with permission to use each photo.
-11. Whether Bob Winegarner is still on the team after the move from Keller Williams.
+11. Anyone on his new team to show, with a photo, role and license number.
 12. The addresses of his Google and Yelp review pages.

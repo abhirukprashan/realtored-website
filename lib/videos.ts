@@ -10,7 +10,6 @@ const ALL: Omit<Video, "cover">[] = [
   { id: "7GCNjsQbnZI", title: "Welcome to Wallace Circle, Moraga", kind: "Homes", sec: 52 },
   { id: "O1FERbqSlus", title: "Eric Kogge on working with Ed", kind: "Clients", sec: 84 },
   { id: "BQ5Ny4hDe40", title: "Coming soon: your next home might be this one", kind: "Homes", sec: 57 },
-  { id: "_iIaLpSHCmw", title: "Keller Williams RED Day", kind: "Community", sec: 30 },
   { id: "7J0B-kIHr2I", title: "Hidden gems in El Sobrante", kind: "Homes", sec: 116 },
   { id: "_kcPmpgrJeo", title: "Rash on working with Ed", kind: "Clients", sec: 83 },
   { id: "83P6kbjK93s", title: "Thinking of buying a home in 2026?", kind: "Advice", sec: 50 },

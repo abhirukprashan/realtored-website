@@ -3,6 +3,9 @@ import { usePathname } from "next/navigation";
 import { curtain } from "./Transition";
 import { calm, gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 
+// A count cut short leaves a part-way number on the page, so the next run needs the real one
+const counting = new WeakMap<HTMLElement, { shown: string; full: string }>();
+
 /** Runs the motion rules in DESIGN.md for whatever page is showing.
  *  Pages opt in with data attributes: data-word, data-intro, data-lines, data-rise, data-photo, data-person,
  *  data-fill, data-zoom, data-count, data-draw, data-pop. */
@@ -50,9 +53,10 @@ export default function PageMotion() {
     });
     all("[data-zoom]").forEach((el) => gsap.fromTo(el, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom 60%", scrub: true } }));
     all("[data-count]").forEach((el) => {
-      const text = el.textContent ?? "", end = Number(text.replace(/[^\d.]/g, "")), dp = text.split(".")[1]?.length ?? 0, n = { v: end * 0.6 };
+      const now = el.textContent ?? "", was = counting.get(el), text = was?.shown === now ? was.full : now;
+      const end = Number(text.replace(/[^\d.]/g, "")), dp = text.split(".")[1]?.length ?? 0, n = { v: end * 0.6 };
       if (!end) return;
-      const put = () => { el.textContent = (text[0] === "$" ? "$" : "") + n.v.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp }); };
+      const put = () => { const shown = (text[0] === "$" ? "$" : "") + n.v.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp }); el.textContent = shown; counting.set(el, { shown, full: text }); };
       gsap.to(n, { v: end, duration: 1.2, ease: "power3.out", delay: wait, onUpdate: put, onComplete: () => { el.textContent = text; }, scrollTrigger: { trigger: el, start: "top 95%", once: true } });
     });
     all("[data-draw]").forEach((el) => gsap.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 45%", scrub: 0.6 } }));
