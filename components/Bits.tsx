@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Icon from "./Icon";
 import { Link } from "./Transition";
-import { facts, money, type Listing } from "@/lib/data";
+import { SITE, facts, money, type Listing } from "@/lib/data";
 
 /** People are ovals. */
 export function Oval({ src, alt = "", bg = "var(--color-navy)", pos = "50% 0", className, sizes = "400px", motion = true }: { src: string; alt?: string; bg?: string; pos?: string; className: string; sizes?: string; motion?: boolean }) {
@@ -25,13 +25,19 @@ export function Card({ l, ratio = "aspect-[4/3]", sizes = "(max-width:800px) 100
   </Link>;
 }
 
-/** Ed's brokerage, in its own green and gold. The only place the green is used. */
+/** Ed's brokerage, laid out like his For Sale sign. The only place the green is used. */
 export function Brokerage() {
-  return <section aria-label="Ed’s brokerage" className="on-dark mt-sec bg-forest px-page py-16 text-white md:py-20"><div className="grid-page items-center gap-y-10">
-    <Image src="/images/strategy-logo.svg" alt="Strategy in Real Estate" width={573} height={202} className="h-auto w-full max-w-[400px] md:col-span-5" />
-    <div className="md:col-span-6 md:col-start-7"><p data-lines className="t-h3">Your strategic real estate partner</p><p className="t-lead mt-3">Experience. Integrity. White glove service.</p>
-      <ul className="mt-7 flex flex-wrap gap-2.5 font-medium"><li className="rounded-full border border-gold px-4 py-2">Over 200 households helped</li><li className="rounded-full bg-gold px-4 py-2 text-ink">Spanish spoken</li></ul></div>
-  </div></section>;
+  return <section aria-label="Ed’s brokerage" className="on-dark mt-sec bg-forest p-3 text-white md:p-5"><div className="gold-frame px-5 py-12 md:px-[calc(var(--m)-20px)] md:py-16"><div className="grid-page items-center gap-y-12">
+    <div className="md:col-span-7"><h2 className="text-[clamp(50px,7.6vw,124px)] leading-none font-medium tracking-[-.05em]">Free home<span className="gold-ribbon mt-[.12em] block w-fit">valuation</span></h2>
+      <p className="t-lead mt-8">Find out what your home is worth, then talk it over with Ed.</p>
+      <div className="mt-7 flex flex-wrap gap-3"><Link href="/sell#value" className="btn">Get my home value</Link><Link href="/contact" className="btn btn-outline hover:bg-white hover:text-ink">Free consultation</Link></div>
+      <div className="mt-8 flex items-center gap-5"><Image src="/images/qr-home-value.svg" alt="QR code for the free home value form" width={132} height={132} className="size-[132px] shrink-0" /><p className="max-w-[190px] text-[20px] leading-[1.3] font-medium">Scan for your <span className="gold-text">free home valuation</span></p></div></div>
+    <div className="md:col-span-4 md:col-start-9"><Image src="/images/strategy-logo.svg" alt="Strategy in Real Estate" width={573} height={202} className="h-auto w-full max-w-[340px]" />
+      <p className="t-h3 mt-8">Your strategic real estate partner</p><p className="mt-2">Experience. Integrity. White glove service.</p>
+      <div className="gold-rule my-7" />
+      <p>{SITE.name}</p><a href={`tel:${SITE.phone}`} className="gold-text block w-fit py-1 text-[clamp(32px,3vw,46px)] leading-[1.15] font-medium tracking-[-.03em]">{SITE.phone}</a><p>{SITE.license}</p>
+      <ul className="mt-6 flex flex-wrap gap-2.5 font-medium"><li className="rounded-full border border-gold px-4 py-2">Over 200 households helped</li><li className="rounded-full border border-gold px-4 py-2">Spanish spoken</li></ul></div>
+  </div></div></section>;
 }
 
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {

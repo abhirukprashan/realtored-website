@@ -84,6 +84,13 @@
 @utility t-sm { font-size: 15px; line-height: 1.5; }
 
 @layer components {
+  /* The gold of Ed's For Sale sign */
+  .gold-frame, .gold-ribbon, .gold-rule, .gold-text { --sign: linear-gradient(100deg, #c7a567 15%, #f3d998 50%, #c7a567 85%); }
+  .gold-frame { border: 4px solid; border-image: var(--sign) 1; }
+  .gold-ribbon { background: var(--sign); color: var(--color-forest); padding: .08em .5em .16em; clip-path: polygon(0 0, 100% 0, calc(100% - .24em) 50%, 100% 100%, 0 100%, .24em 50%); }
+  .gold-rule { height: 3px; background: var(--sign); }
+  .gold-text { background: var(--sign); background-clip: text; color: transparent; }
+  @media (forced-colors: active) { .gold-text { color: LinkText; } }
   .btn {
     @apply inline-flex h-[52px] shrink-0 items-center justify-center gap-3 rounded-full bg-accent px-[26px] text-[16px] leading-none font-medium whitespace-nowrap text-(--on-accent) transition-colors duration-150 hover:bg-(--accent-hover) disabled:opacity-50;
   }

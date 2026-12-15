@@ -37,7 +37,7 @@ Each main page opens with a single giant word standing behind a real building, o
 - Text on royal is white (11:1). Text on gold is ink (8.7:1).
 - Royal also marks the chosen map pin and the chosen group of lines.
 - Gold means "Featured" and nothing else.
-- Strategy in Real Estate green `#053b21` (`forest`) appears only in the brokerage band on Home and About, behind its gold logo. Everything else stays Ed’s blue, gold and white.
+- Strategy in Real Estate green `#053b21` (`forest`) appears only in the brokerage band on Home and About, laid out like his For Sale sign: gold frame, swallowtail ribbon, gold phone number, no photo of Ed. Everything else stays Ed’s blue, gold and white.
 
 ## Type
 
