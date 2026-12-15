@@ -207,13 +207,9 @@
   .hero-about .hero-ed { width: 53vw; right: 1vw; bottom: -6.2vw; }
 }
 
-/* ---------- Listings: menu, title and filters stay fixed while homes scroll ----------
-   --c runs from 0 (top of page) to 1 (scrolled). The title shrinks and the margin below
-   grows by the same amount, so nothing underneath jumps. */
+/* ---------- Listings: menu and filters stay fixed while homes scroll ---------- */
 .pinned { position: sticky; top: 0; z-index: 30; background: #fff; }
-.pinned-title { font-size: 46px; line-height: 1; letter-spacing: -0.045em; padding-top: 24px; margin-bottom: 36px; }
 .listing-map { height: calc(100svh - 76px); }
-@media (min-width: 801px) { .pinned-title { font-size: clamp(52px, 5vw, 84px); } }
 @media (max-width: 1023px), (max-height: 639px) {
   /* Small screens have no room for all of it, so only the menu stays */
   .pinned { display: contents; }
@@ -223,9 +219,7 @@
   .listing-map { position: sticky; top: 96px; height: calc(100vh - 96px); }
 }
 @media (min-width: 1024px) and (min-height: 640px) {
-  .pinned { --c: 0; --f: clamp(52px, 5vw, 84px); margin-bottom: calc((var(--f) - 32px + 40px) * var(--c)); }
-  .pinned-title { white-space: nowrap; font-size: calc(var(--f) + (32px - var(--f)) * var(--c)); padding-top: calc(24px * (1 - var(--c))); margin-bottom: calc(36px - 16px * var(--c)); }
-  .listing-map { top: var(--bar, 312px); height: calc(100vh - var(--bar, 312px)); }
+  .listing-map { top: 237px; height: calc(100vh - 237px); } /* the height of .pinned */
 }
 
 /* ---------- Videos ----------
