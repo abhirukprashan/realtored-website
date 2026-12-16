@@ -51,7 +51,7 @@ export function Link({ href, onClick, ...rest }: Omit<ComponentProps<typeof Next
   const go = useGo();
   return <NextLink href={href} {...rest} onClick={(e) => {
     onClick?.(e);
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    if (rest.target || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
     go(href);
   }} />;

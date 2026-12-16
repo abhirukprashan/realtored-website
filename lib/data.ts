@@ -22,17 +22,24 @@ export const SOCIAL = [
 export const COUNTIES = ["Contra Costa", "Alameda", "Solano"] as const;
 export const countyLink = (c: string) => `/listings?county=${encodeURIComponent(c)}`;
 
-// [label, address, drop-down links]. Add a line to add a menu item.
+// [label, address, drop-down links]. Add a line to add a menu item. An "alert:" address opens the form in ALERTS.
 export const MENU: [string, string, [string, string][]?][] = [
   ["Home", "/"],
   ["Listings", "/listings", [["Featured", "/listings?show=featured"], ["Residential", "/listings?type=House"], ["Commercial", "/listings?type=Commercial"], ["Empty lots", "/listings?type=Lot"]]],
-  ["Buy", "/buy", [["Buying process", "/buy#stages"], ["90 ways we serve buyers", "/buy#ways"], ["Buying tips", "/blog"], ["Dream home finder", "/buy#search"], ["Just listed", "/listings?show=just-listed"], ["Price drops", "/listings?show=price-drops"], ["Mortgage calculator", "/buy#calculator"], ["Preferred lenders", "/lenders"], ...COUNTIES.map((c): [string, string] => [`${c} County`, countyLink(c)]), ["Search homes", "/listings"]]],
-  ["Sell", "/sell", [["What’s my home worth", "/sell#value"], ["90 ways we serve sellers", "/sell#tasks"], ["Selling tips", "/resources#guides"], ["Daily email alerts", "/listings"]]],
+  ["Buy", "/buy", [["I’m a buyer", "/buy"], ["Price drop alert", "alert:price"], ["Just listed", "/listings?show=just-listed"], ["Buyers daily email alerts", "alert:buyers"], ["Mortgage calculator", "/buy#calculator"], ["Foreclosure alert", "alert:foreclosure"], ["Buying tips", "/blog"], ["90 ways we serve buyers", "/buy#ways"]]],
+  ["Sell", "/sell", [["I’m a seller", "/sell"], ["What’s my home worth", "/sell#value"], ["Bid this property", "https://bidthisproperty.com/"], ["Sellers daily email alerts", "alert:sellers"], ["Mortgage calculator", "/resources#calculator"], ["Selling tips", "/resources#guides"], ["90 ways we serve sellers", "/sell#tasks"]]],
   ["Stories", "/stories"],
   ["Blog", "/blog"],
   ["Resources", "/resources", [["Free guides", "/resources#guides"], ["Vendor list", "/resources#pros"], ["Preferred lenders", "/lenders"]]],
   ["About", "/about"],
 ];
+
+export const ALERTS: Record<string, { kind: string; title: string; text: string }> = {
+  "alert:price": { kind: "Price drop alert", title: "Hear about price drops", text: "Ed gets in touch when a home drops in price. He will ask which areas suit you." },
+  "alert:buyers": { kind: "Buyer email alerts", title: "Buyers daily email alerts", text: "Ed sets these up for you. He will ask about area, price and bedrooms." },
+  "alert:foreclosure": { kind: "Foreclosure alert", title: "Looking for a great deal?", text: "Ed gets in touch when a foreclosure comes up. He will ask which areas suit you." },
+  "alert:sellers": { kind: "Seller email alerts", title: "Sellers daily email alerts", text: "See what sells near you. Ed sets these up and will ask for your area." },
+};
 
 export type Listing = {
   slug: string; photos: [src: string, alt: string][]; price: number; name: string; city: string; zip: string; county: (typeof COUNTIES)[number];
