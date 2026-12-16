@@ -79,10 +79,10 @@ The phone layout runs up to 800 px. Between 801 and 1199 px, the desktop grid sc
 
 ## Logo
 
-- ED letters only: no oval, ring, box or shadow.
-- `ed-logo-light.png` (cream) goes on royal and other dark backgrounds. `ed-logo-dark.png` (navy) goes on white and mist.
+- Ed’s logo from December 2026: the ED letters inside their oval, always together. Its thin lines are strengthened so they survive at menu size. Only the browser-tab icon shows the letters alone.
+- `ed-oval-light.png` (cream) goes on royal and other dark backgrounds. `ed-oval-dark.png` (navy `#282E68`) goes on white and mist.
 - `strategy-logo.svg` (gold) goes on forest and ink only. `strategy-mark.svg`, its hexagon alone, also works on white.
-- The header shows the letters, a thin line, then the Strategy hexagon and name. The footer pairs them with Ed's name and "REALTOR®, DRE 02187575".
+- The header shows Ed’s logo, a thin line, then the Strategy hexagon and name. The footer pairs them with Ed's name and "REALTOR®, DRE 02187575".
 - Smallest width is 38 px. Leave half its width clear on every side.
 
 ## The roofline hero

@@ -19,7 +19,7 @@ export default function Footer({ cta = true, flush = false }: { cta?: boolean; f
       </div>}
       <div className="grid-page t-sm max-md:grid-cols-2 gap-y-9 border-t border-white/20 pt-10">
         <div className="flex gap-5 max-md:col-span-2 md:col-span-12 lg:col-span-4">
-          <Image src="/images/ed-logo-light.png" alt="" width={72} height={79} className="h-[79px] w-[72px]" />
+          <Image src="/images/ed-oval-light.png" alt="" width={84} height={116} className="h-auto w-[84px] self-start" />
           <div><p className="text-[20px] leading-[1.3] font-medium">{SITE.name}</p><p className="text-haze">{SITE.license}<br />{SITE.office}<br />{SITE.street}<br />{SITE.city}</p></div>
         </div>
         {COLS.map(([t, ls]) => <div key={t} className="md:col-span-3 lg:col-span-2"><p className="mb-2 text-[20px] font-medium">{t}</p><ul className="text-haze">{ls.map(([n, h]) => <li key={n}>{h[0] === "/" ? <Link href={h} className="inline-block py-1.5 hover:text-white">{n}</Link> : <a href={h} className="inline-block py-1.5 hover:text-white">{n}</a>}</li>)}</ul></div>)}

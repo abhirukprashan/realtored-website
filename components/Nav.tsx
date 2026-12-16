@@ -38,8 +38,8 @@ export default function Nav({ light: onDark = false, over = false, bar = false }
     <header className={`${bar ? "relative" : "fixed inset-x-0 top-0 z-40"} grid transition-[height,background-color,color,box-shadow] duration-300 h-[76px] grid-cols-[1fr_auto] items-center px-page ${solid ? "bg-white text-ink shadow-[0_1px_0_var(--color-line)] lg:h-[76px]" : "lg:h-24"} lg:grid-cols-[1fr_auto_1fr] ${light ? "on-dark text-white" : ""}`}>
       <Link href="/" aria-label="Ed Edirisooriya, Strategy in Real Estate, home" className="flex items-center gap-3 justify-self-start">
         <span className={`relative w-11 shrink-0 transition-[width] duration-300 ${solid ? "" : "lg:w-[51px]"}`}>
-        <Image src="/images/ed-logo-dark.png" alt="" width={51} height={56} loading="eager" className={`h-auto w-full transition-opacity duration-300 ${light ? "opacity-0" : ""}`} />
-        {onDark && <Image src="/images/ed-logo-light.png" alt="" width={51} height={56} loading="eager" className={`absolute inset-0 h-auto w-full transition-opacity duration-300 ${light ? "" : "opacity-0"}`} />}
+        <Image src="/images/ed-oval-dark.png" alt="" width={51} height={70} loading="eager" className={`h-auto w-full transition-opacity duration-300 ${light ? "opacity-0" : ""}`} />
+        {onDark && <Image src="/images/ed-oval-light.png" alt="" width={51} height={70} loading="eager" className={`absolute inset-0 h-auto w-full transition-opacity duration-300 ${light ? "" : "opacity-0"}`} />}
         </span>
         <span aria-hidden="true" className="h-9 w-px bg-current opacity-30" />
         <Image src="/images/strategy-mark.svg" alt="" width={167} height={202} loading="eager" className="h-10 w-auto" />
@@ -62,7 +62,7 @@ export default function Nav({ light: onDark = false, over = false, bar = false }
 
       <dialog ref={menu} aria-label="Menu" className="on-dark m-0 h-dvh max-h-none w-full max-w-none bg-ink px-page text-white">
         <div className="flex h-[76px] items-center justify-between">
-          <Image src="/images/ed-logo-light.png" alt="" width={44} height={48} />
+          <Image src="/images/ed-oval-light.png" alt="" width={44} height={60} />
           <button type="button" aria-label="Close menu" onClick={() => menu.current?.close()} className="grid size-12 place-items-center rounded-full bg-white text-ink"><Icon name="close" /></button>
         </div>
         <nav aria-label="Phone menu" className="mt-6 grid">
