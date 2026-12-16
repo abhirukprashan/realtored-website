@@ -37,12 +37,12 @@ export default function Nav({ light: onDark = false, over = false, bar = false }
     {!over && !bar && <div className="h-[76px] lg:h-24" />}
     <header className={`${bar ? "relative" : "fixed inset-x-0 top-0 z-40"} grid transition-[height,background-color,color,box-shadow] duration-300 h-[76px] grid-cols-[1fr_auto] items-center px-page ${solid ? "bg-white text-ink shadow-[0_1px_0_var(--color-line)] lg:h-[76px]" : "lg:h-24"} lg:grid-cols-[1fr_auto_1fr] ${light ? "on-dark text-white" : ""}`}>
       <Link href="/" aria-label="Ed Edirisooriya, Strategy in Real Estate, home" className="flex items-center gap-3 justify-self-start">
-        <span className={`relative w-11 shrink-0 transition-[width] duration-300 ${solid ? "" : "lg:w-[51px]"}`}>
-        <Image src="/images/ed-oval-dark.png" alt="" width={51} height={70} loading="eager" className={`h-auto w-full transition-opacity duration-300 ${light ? "opacity-0" : ""}`} />
-        {onDark && <Image src="/images/ed-oval-light.png" alt="" width={51} height={70} loading="eager" className={`absolute inset-0 h-auto w-full transition-opacity duration-300 ${light ? "" : "opacity-0"}`} />}
+        <span className="relative shrink-0">
+        <Image src="/images/ed-oval-dark.png" alt="" width={35} height={48} loading="eager" className={`h-12 w-auto transition-opacity duration-300 ${light ? "opacity-0" : ""}`} />
+        {onDark && <Image src="/images/ed-oval-light.png" alt="" width={35} height={48} loading="eager" className={`absolute inset-0 h-12 w-auto transition-opacity duration-300 ${light ? "" : "opacity-0"}`} />}
         </span>
         <span aria-hidden="true" className="h-9 w-px bg-current opacity-30" />
-        <Image src="/images/strategy-mark.svg" alt="" width={167} height={202} loading="eager" className="h-10 w-auto" />
+        <Image src="/images/strategy-mark.svg" alt="" width={167} height={202} loading="eager" className="h-12 w-auto" />
         <span className="text-[14px] leading-[1.2] font-medium whitespace-nowrap lg:max-[1439px]:hidden">Strategy in<br />Real Estate</span>
       </Link>
       <nav aria-label="Main" className="hidden gap-[18px] text-[17px] font-medium tracking-[-.01em] lg:flex xl:gap-[28px]" onKeyDown={(e) => { if (e.key === "Escape") (document.activeElement as HTMLElement).blur(); }}>

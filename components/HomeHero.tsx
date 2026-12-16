@@ -6,7 +6,7 @@ import Nav from "./Nav";
 import { useLead } from "./Lead";
 import { Link, useGo } from "./Transition";
 
-const pic = { src: "/images/hero.jpg", width: 2880, height: 1410, sizes: "(max-width:800px) 270vw, 111vw", preload: true };
+const pic = { src: "/images/hero-stone.webp", width: 2000, height: 1151, sizes: "(max-width:800px) 200vw, 111vw", preload: true };
 const label = "block text-[14px] leading-[1.4] text-white/90";
 const input = "block w-full appearance-none bg-transparent font-medium text-white placeholder:text-white focus:outline-none [&>option]:text-ink";
 const cell = "px-2 has-[:focus-visible]:outline-3 outline-white lg:px-[30px]";
@@ -16,7 +16,7 @@ export default function HomeHero() {
   const go = useGo();
   const ask = useLead();
   return <div className="hero hero-main on-dark">
-    <Image {...pic} alt="White modern home under a deep blue sky" className="hero-img hero-sky" />
+    <Image {...pic} alt="Stone-front family home with a two-car garage under a deep blue sky" className="hero-img" />
     <div data-word-layer className="hero-layer" aria-hidden="true"><div data-word data-intro className="hero-word">Realtor<span>ed</span></div></div>
     <Image {...pic} alt="" aria-hidden className="hero-img hero-roof" />
     <Nav light over />

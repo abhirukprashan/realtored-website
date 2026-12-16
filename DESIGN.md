@@ -82,8 +82,8 @@ The phone layout runs up to 800 px. Between 801 and 1199 px, the desktop grid sc
 - Ed’s logo from December 2026: the ED letters inside their oval, always together. Its thin lines are strengthened so they survive at menu size. Only the browser-tab icon shows the letters alone.
 - `ed-oval-light.png` (cream) goes on royal and other dark backgrounds. `ed-oval-dark.png` (navy `#282E68`) goes on white and mist.
 - `strategy-logo.svg` (gold) goes on forest and ink only. `strategy-mark.svg`, its hexagon alone, also works on white.
-- The header shows Ed’s logo, a thin line, then the Strategy hexagon and name. The footer pairs them with Ed's name and "REALTOR®, DRE 02187575".
-- Smallest width is 38 px. Leave half its width clear on every side.
+- The header shows Ed’s logo, a thin line, then the Strategy hexagon and name. Both logos are 48 px high. The footer pairs them with Ed's name and "REALTOR®, DRE 02187575".
+- Smallest width is 35 px. Leave half its width clear on every side.
 
 ## The roofline hero
 
@@ -91,7 +91,7 @@ Four layers, back to front:
 
 1. **Sky.** A photo with clear sky. On Buy and Sell it is multiplied over royal, so any sky turns royal blue.
 2. **Word.** Shaded toward the sky color where it meets the roof.
-3. **Roof.** The same photo, clipped along the roofline with CSS `clip-path`. It covers up to a third of any letter. "ed" stays fully clear.
+3. **Roof.** The same photo, clipped along the roofline with CSS `clip-path`. Home is different: `hero-stone.webp` is a traditional family home already cut out of its sky, over a CSS gradient, with the neighbours behind the word and the main house in front. It covers up to a third of any letter. "ed" stays fully clear.
 4. **Controls.** The line, menu, search bar and one white proof card. None may touch the word.
 
 The word is decoration. Screen readers get the full sentence from one `h1`. Photos need a clean roofline with no trees across it.
@@ -103,7 +103,7 @@ The word is decoration. Screen readers get the full sentence from one `h1`. Phot
 - **Listing card:** 4:3 photo, then price, facts, name and city. The whole card is one link. On hover the photo scales to 103%.
 - **The 90 lines:** ninety bars for ninety tasks, grouped by stage. The chosen group grows and takes the accent color. Arrow keys move between groups.
 - **Fields:** 56 px high, label always above. Errors say how to fix the problem.
-- **Menu:** Home, Listings, Buy, Sell, Stories, Blog, Resources, About, at 17 px and weight 500. Listings, Buy and Resources open a drop-down. Add items in `MENU` in `lib/data.ts`. Fixed on every page. Clear over a hero, then white with navy letters once the page scrolls. On Listings, the filters stay fixed with it on desktop. That page shows no title, only a hidden one for screen readers.
+- **Menu:** Home, Listings, Buy, Sell, Stories, Blog, Resources, About, at 17 px and weight 500. Listings, Buy, Sell and Resources open a drop-down; Buy ends with "Search homes". Add items in `MENU` in `lib/data.ts`. Fixed on every page. Clear over a hero, then white with navy letters once the page scrolls. On Listings, the filters stay fixed with it on desktop. That page shows no title, only a hidden one for screen readers.
 - **Hero search bar:** frosted glass. An ink tint of at least 54% over a 22 px blur, with a thin white edge. It is the only glass on the site.
 - **Video tile:** a tall cover with 20 px corners, the one photo shape that is rounded. Play button, title and length sit on an ink fade at the top. Sentence case, no emoji. YouTube loads only after a press.
 - **Video carousel:** on mist, under a centered heading and one ink button. Cards run off both edges of the screen. Their height follows the screen, so heading, cards and controls show in one view.

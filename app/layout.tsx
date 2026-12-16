@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "Ed Edirisooriya, REALTOR® in Walnut Creek, CA", template: "%s | Ed Edirisooriya, REALTOR®" },
   description: "Buy or sell a home in the East Bay with Ed Edirisooriya of Strategy in Real Estate. Straight answers on price, financing and risk before you sign anything.",
-  openGraph: { images: ["/images/hero.jpg"], type: "website" },
+  openGraph: { images: ["/images/og.jpg"], type: "website" },
 };
 
 const agent = {

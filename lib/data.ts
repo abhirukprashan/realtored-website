@@ -26,8 +26,8 @@ export const countyLink = (c: string) => `/listings?county=${encodeURIComponent(
 export const MENU: [string, string, [string, string][]?][] = [
   ["Home", "/"],
   ["Listings", "/listings", [["Featured", "/listings?show=featured"], ["Residential", "/listings?type=House"], ["Commercial", "/listings?type=Commercial"], ["Empty lots", "/listings?type=Lot"]]],
-  ["Buy", "/buy", [["Buying process", "/buy#stages"], ["90 ways we serve buyers", "/buy#ways"], ["Mortgage calculator", "/buy#calculator"], ["Preferred lenders", "/lenders"], ...COUNTIES.map((c): [string, string] => [`${c} County`, countyLink(c)])]],
-  ["Sell", "/sell"],
+  ["Buy", "/buy", [["Buying process", "/buy#stages"], ["90 ways we serve buyers", "/buy#ways"], ["Buying tips", "/blog"], ["Dream home finder", "/buy#search"], ["Just listed", "/listings?show=just-listed"], ["Price drops", "/listings?show=price-drops"], ["Mortgage calculator", "/buy#calculator"], ["Preferred lenders", "/lenders"], ...COUNTIES.map((c): [string, string] => [`${c} County`, countyLink(c)]), ["Search homes", "/listings"]]],
+  ["Sell", "/sell", [["What’s my home worth", "/sell#value"], ["90 ways we serve sellers", "/sell#tasks"], ["Selling tips", "/resources#guides"], ["Daily email alerts", "/listings"]]],
   ["Stories", "/stories"],
   ["Blog", "/blog"],
   ["Resources", "/resources", [["Free guides", "/resources#guides"], ["Vendor list", "/resources#pros"], ["Preferred lenders", "/lenders"]]],

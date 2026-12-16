@@ -32,7 +32,8 @@ const moved: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
-  images: { formats: ["image/avif", "image/webp"], qualities: [75] },
+  // Kept 31 days: preparing a large photo takes seconds. Give a changed photo a new file name.
+  images: { formats: ["image/avif", "image/webp"], qualities: [75], minimumCacheTTL: 2678400 },
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },
